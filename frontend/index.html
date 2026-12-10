@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PHARMA GUARDIAN · BELMO</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/"
+        >PG<span>PHARMA<br />GUARDIAN</span></a
+      >
+      <div class="workspace">BELMO / OPERATIONS LAB</div>
+      <nav>
+        <button class="nav active" data-view="mission">Mission control</button
+        ><button class="nav" data-view="inventory">Inventory explorer</button
+        ><button class="nav" data-view="orders">Orders & inbox</button
+        ><button class="nav" data-view="audit">Audit trail</button
+        ><button class="nav" data-view="lab">Scenario lab</button>
+      </nav>
+      <div class="side-footer">
+        <span class="dot"></span> Local services · real HTTP<br />
+        <p>200 synthetic SKUs<br />2 simulated branches<br />No patient data</p>
+        <small>RoboCraft 2.0.0 / Phase 2</small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <small>PHARMACY & MEDICINE</small>
+          <h1 id="page-title">Mission control</h1>
+        </div>
+        <div class="badge">SYNTHETIC DATA ONLY</div>
+      </header>
+      <div class="notice">
+        Administrative inventory support. Every order requires pharmacist
+        approval. No dispensing, prescribing, or physical stock movement.
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section class="metrics" id="metrics">
+        <article>
+          <small>MEDICINE CATALOG</small><strong>200</strong
+          ><span>Synthetic SKUs</span>
+        </article>
+        <article>
+          <small>BRANCH NETWORK</small><strong>02</strong
+          ><span>Independent stock positions</span>
+        </article>
+        <article>
+          <small>DEMAND HISTORY</small><strong>72,000</strong
+          ><span>180 days / two branches</span>
+        </article>
+        <article>
+          <small>LIVE SERVICE HEALTH</small><strong id="health-count">—</strong
+          ><span id="as-of">Checking connections…</span>
+        </article>
+      </section>
+      <section id="view-mission" class="view">
+        <div class="grid">
+          <section class="panel">
+            <div class="section-label">01 / DEFINE THE OBJECTIVE</div>
+            <h2>What should the agent protect?</h2>
+            <p class="muted">
+              Describe your goal. The planner chooses evidence and compares safe
+              actions.
+            </p>
+            <form id="mission-form">
+              <label for="goal">Operational goal</label
+              ><textarea id="goal" rows="3" required>
+Protect both branches from stockouts and expiry risks over the next 30 days.</textarea
+              >
+              <div class="fields">
+                <label
+                  >Horizon override<input
+                    id="horizon"
+                    type="number"
+                    min="1"
+                    max="90"
+                    placeholder="From goal / 30 days" /></label
+                ><label
+                  >Branch override<select id="branch">
+                    <option value="">From goal / both</option>
+                    <option>A</option>
+                    <option>B</option>
+                  </select></label
+                ><label
+                  >SKU filter<input
+                    id="sku"
+                    placeholder="All / PG-001"
+                    maxlength="6" /></label
+                ><label
+                  >Objective override<select id="objective">
+                    <option value="">From goal</option>
+                    <option value="protect">
+                      Protect availability & expiry
+                    </option>
+                    <option value="stockout">Prevent stockouts</option>
+                    <option value="expiry">Reduce expiry waste</option>
+                    <option value="balance">Balance branches</option>
+                  </select></label
+                >
+              </div>
+              <div class="actions">
+                <button class="primary" id="run" type="submit">
+                  Investigate & prepare review →</button
+                ><span class="muted">No order is executed here.</span>
+              </div>
+            </form>
+            <div class="examples">
+              <button data-example="canonical">Stock imbalance / PG-001</button
+              ><button data-example="shortage">14-day shortage / PG-002</button
+              ><button data-example="expiry">Expiry review / PG-003</button>
+            </div>
+          </section>
+          <section class="panel compact">
+            <div class="section-label">SERVICE BOUNDARIES</div>
+            <h2>Evidence, then action.</h2>
+            <ol class="flow">
+              <li>
+                <b>Inventory API</b
+                ><span>Live batches, expiries, reservations</span>
+              </li>
+              <li>
+                <b>Demand / CSV API</b
+                ><span>28-day baseline, completeness checks</span>
+              </li>
+              <li>
+                <b>Pharmacist checkpoint</b
+                ><span>Separate credential, explicit decision</span>
+              </li>
+              <li>
+                <b>Order + notification API</b
+                ><span>Persistent order and local test inbox</span>
+              </li>
+            </ol>
+            <small class="muted"
+              >Constraint-based planner · CPU only · no LLM or paid key
+              required.</small
+            >
+          </section>
+        </div>
+        <section class="panel run-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">02 / LIVE INVESTIGATION</div>
+              <h2 id="mission-title">Ready for a new mission</h2>
+            </div>
+            <span id="mission-state" class="pill">IDLE</span>
+          </div>
+          <div id="config-summary" class="muted"></div>
+          <div class="trace" id="trace">
+            <p class="empty">
+              Actual tool requests and plan changes appear here.
+            </p>
+          </div>
+        </section>
+        <section>
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">03 / HUMAN DECISION</div>
+              <h2>Pharmacist review</h2>
+            </div>
+            <button id="unlock" class="secondary">Unlock reviewer</button>
+          </div>
+          <p class="muted" id="reviewer-state">
+            Read-only. Use the locally generated reviewer key to approve,
+            reject, or edit synthetic data.
+          </p>
+          <div id="proposals" class="proposal-list">
+            <div class="panel empty">
+              The agent will pause here when a reviewable action is ready.
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Recent missions</h2>
+          <div id="recent"></div>
+        </section>
+      </section>
+      <section id="view-inventory" class="view hidden panel">
+        <div class="panel-heading">
+          <h2>Inventory explorer</h2>
+          <div>
+            <input id="inventory-sku" placeholder="Filter PG-001" /><button
+              id="inventory-load"
+            >
+              Load
+            </button>
+          </div>
+        </div>
+        <p class="muted">
+          Physical quantity and reserved quantity remain separate. Expiry is
+          exclusive of the printed date in this simulation.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Branch</th>
+                <th>SKU</th>
+                <th>Physical</th>
+                <th>Reserved</th>
+                <th>Expiry</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="view-orders" class="view hidden">
+        <div class="panel">
+          <h2>Persisted administrative orders</h2>
+          <p class="muted">
+            Approved drafts only. Physical fulfillment is outside this MVP.
+          </p>
+          <div id="orders"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Notification delivery</h2>
+            <button id="retry-outbox">Retry pending delivery</button>
+          </div>
+          <p class="muted">
+            Real HTTP delivery to a durable local test inbox. This is not email
+            or SMS.
+          </p>
+          <div id="outbox"></div>
+          <h3>Local inbox</h3>
+          <div id="inbox"></div>
+        </div>
+      </section>
+      <section id="view-audit" class="view hidden panel">
+        <h2>Independent audit trail</h2>
+        <div id="audit"></div>
+      </section>
+      <section id="view-lab" class="view hidden">
+        <div class="grid">
+          <section class="panel">
+            <h2>Change a synthetic batch</h2>
+            <p class="muted">
+              Used for unseen-input checks. Existing proposals become stale and
+              must be replanned.
+            </p>
+            <form id="edit-form">
+              <label
+                >Batch ID<input
+                  id="edit-batch"
+                  value="PG-001-A-1"
+                  required /></label
+              ><label
+                >Physical quantity<input
+                  id="edit-qty"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  value="130"
+                  required /></label
+              ><label
+                >Expiry<input id="edit-expiry" type="date" required /></label
+              ><button class="primary">Save synthetic change</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>Import synthetic demand CSV</h2>
+            <p class="muted">
+              Header: sku,branch,day,units. Up to 10,000 rows. Atomic validation
+              and upsert; missing days are never interpreted as zeros.
+            </p>
+            <label
+              >CSV file<input
+                id="csv-file"
+                type="file"
+                accept=".csv,text/csv" /></label
+            ><button id="import-csv" class="primary">Validate & import</button>
+            <pre id="import-result"></pre>
+          </section>
+        </div>
+      </section>
+      <footer>
+        PHARMA GUARDIAN · Built for traceable decisions · BELMO / 2026
+      </footer>
+    </main>
+    <dialog id="key-dialog">
+      <form id="key-form" autocomplete="off">
+        <h2>Pharmacist authorization</h2>
+        <p>Fictional reviewer: <b>demo-pharmacist</b></p>
+        <p>
+          Run <code>./.venv/bin/python -m guardian.reviewer_key</code><br />in a
+          second terminal. Do not record or share the key.
+        </p>
+        <label
+          >Local reviewer key<input
+            id="reviewer-key"
+            name="pharma-guardian-local-reviewer-token"
+            type="password"
+            autocomplete="new-password"
+            spellcheck="false"
+            autocapitalize="none"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            required
+        /></label>
+        <p id="key-count" class="muted">Paste the full terminal key; usually 43 characters.</p>
+        <p id="key-error" class="danger-text" role="alert" aria-live="polite"></p>
+        <p class="muted">The server checks the key before this window closes. Reload to lock.</p>
+        <div class="actions">
+          <button id="verify-key" class="primary" value="unlock">Unlock</button
+          ><button value="cancel" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="decision-dialog">
+      <form id="decision-form">
+        <h2 id="decision-title">Confirm review</h2>
+        <p id="decision-detail"></p>
+        <label
+          >Review reason<textarea
+            id="review-reason"
+            rows="2"
+            required
+            minlength="3"
+            maxlength="500"
+          ></textarea></label
+        ><label class="check"
+          ><input id="confirm-decision" type="checkbox" required />I am
+          explicitly making this decision as the demo pharmacist.</label
+        >
+        <div class="actions">
+          <button id="commit-review" class="primary">Confirm decision</button
+          ><button id="cancel-review" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

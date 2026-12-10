@@ -1,0 +1,36 @@
+{
+  "dataset": "Team-generated synthetic; seed 20261202; 2026-12-02 anchor",
+  "series_count": 400,
+  "train_days": 28,
+  "holdout_days": 14,
+  "forecast": {
+    "moving_average_14day_total_MAE_units": 4.155,
+    "last_day_naive_14day_total_MAE_units": 12.5175,
+    "WAPE": 0.0581
+  },
+  "risk_replay": {
+    "description": "Current synthetic inventory replayed against the held-out historical 14-day sequences. Counterfactual benchmark, not measured future or real-world performance.",
+    "positive_cases": 16,
+    "planner": {
+      "tp": 14,
+      "fp": 3,
+      "fn": 2,
+      "tn": 381,
+      "recall": 0.875,
+      "precision": 0.82353
+    },
+    "static_stock_below_20": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 12,
+      "tn": 381,
+      "recall": 0.25
+    }
+  },
+  "limitations": [
+    "One synthetic seed; not representative of real pharmacies.",
+    "Benchmark evaluates every SKU/branch; UI displays only three highest-priority review cards.",
+    "No measured manual-workflow time saving or real stockout/waste reduction.",
+    "No stock arrivals or fulfillment are simulated."
+  ]
+}

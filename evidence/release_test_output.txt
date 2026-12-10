@@ -1,0 +1,3 @@
+.........................................                                [100%]
+- generated xml file: /workspace/scratch/ea17159cee87/pharma-guardian/evidence/release_pytest.xml -
+41 passed in 42.62s

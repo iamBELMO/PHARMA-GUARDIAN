@@ -1,0 +1,35 @@
+Requirement already satisfied: fastapi==0.115.12 in ./.venv/lib/python3.12/site-packages (from -r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (0.115.12)
+Requirement already satisfied: uvicorn==0.34.2 in ./.venv/lib/python3.12/site-packages (from -r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 2)) (0.34.2)
+Requirement already satisfied: httpx==0.28.1 in ./.venv/lib/python3.12/site-packages (from -r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 3)) (0.28.1)
+Requirement already satisfied: python-multipart==0.0.20 in ./.venv/lib/python3.12/site-packages (from -r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 4)) (0.0.20)
+Requirement already satisfied: pytest==8.3.5 in ./.venv/lib/python3.12/site-packages (from -r requirements-dev.txt (line 2)) (8.3.5)
+Requirement already satisfied: playwright==1.51.0 in ./.venv/lib/python3.12/site-packages (from -r requirements-dev.txt (line 3)) (1.51.0)
+Requirement already satisfied: reportlab==4.4.0 in ./.venv/lib/python3.12/site-packages (from -r requirements-dev.txt (line 4)) (4.4.0)
+Requirement already satisfied: starlette<0.47.0,>=0.40.0 in ./.venv/lib/python3.12/site-packages (from fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (0.46.2)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in ./.venv/lib/python3.12/site-packages (from fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (2.14.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./.venv/lib/python3.12/site-packages (from fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: click>=7.0 in ./.venv/lib/python3.12/site-packages (from uvicorn==0.34.2->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 2)) (8.5.1)
+Requirement already satisfied: h11>=0.8 in ./.venv/lib/python3.12/site-packages (from uvicorn==0.34.2->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: anyio in ./.venv/lib/python3.12/site-packages (from httpx==0.28.1->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 3)) (4.16.0)
+Requirement already satisfied: certifi in ./.venv/lib/python3.12/site-packages (from httpx==0.28.1->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 3)) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.12/site-packages (from httpx==0.28.1->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 3)) (1.0.9)
+Requirement already satisfied: idna in ./.venv/lib/python3.12/site-packages (from httpx==0.28.1->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 3)) (3.20)
+Requirement already satisfied: iniconfig in ./.venv/lib/python3.12/site-packages (from pytest==8.3.5->-r requirements-dev.txt (line 2)) (2.3.1)
+Requirement already satisfied: packaging in ./.venv/lib/python3.12/site-packages (from pytest==8.3.5->-r requirements-dev.txt (line 2)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.5 in ./.venv/lib/python3.12/site-packages (from pytest==8.3.5->-r requirements-dev.txt (line 2)) (1.7.0)
+Requirement already satisfied: pyee<13,>=12 in ./.venv/lib/python3.12/site-packages (from playwright==1.51.0->-r requirements-dev.txt (line 3)) (12.1.1)
+Requirement already satisfied: greenlet<4.0.0,>=3.1.1 in ./.venv/lib/python3.12/site-packages (from playwright==1.51.0->-r requirements-dev.txt (line 3)) (3.5.6)
+Requirement already satisfied: pillow>=9.0.0 in ./.venv/lib/python3.12/site-packages (from reportlab==4.4.0->-r requirements-dev.txt (line 4)) (13.0.0)
+Requirement already satisfied: chardet in ./.venv/lib/python3.12/site-packages (from reportlab==4.4.0->-r requirements-dev.txt (line 4)) (7.7.0)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.12/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in ./.venv/lib/python3.12/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in ./.venv/lib/python3.12/site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r /workspace/scratch/ea17159cee87/pharma-guardian/requirements.txt (line 1)) (0.4.5)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /workspace/scratch/ea17159cee87/pharma-guardian/.venv/bin/python -m pip install --upgrade pip
+BEWARE: your OS is not officially supported by Playwright; downloading fallback build for ubuntu20.04-x64.
+BEWARE: your OS is not officially supported by Playwright; downloading fallback build for ubuntu20.04-x64.
+BEWARE: your OS is not officially supported by Playwright; downloading fallback build for ubuntu20.04-x64.
+.....................................                                    [100%]
+- generated xml file: /workspace/scratch/ea17159cee87/pharma-guardian/evidence/pytest.xml -
+37 passed in 35.21s

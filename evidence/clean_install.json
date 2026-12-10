@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "steps": [
+    "Clean Python venv and setup.sh installation succeeded",
+    "Second setup retained existing dataset",
+    "Documented launcher: 4 processes, real tools, approval, order and inbox succeeded",
+    "Supervisor stopped cleanly",
+    "Order persisted after complete launcher restart",
+    "Documented reset succeeded after shutdown"
+  ],
+  "result": "PASS"
+}

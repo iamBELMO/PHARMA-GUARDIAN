@@ -1,0 +1,2017 @@
+{
+  "release": "1.0.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "simulation_date": "2026-12-02",
+  "review_mode": "Automated acceptance; not a human decision recording",
+  "cases": [
+    {
+      "case": "no-risk",
+      "goal": "Prevent stockouts in Branch A PG-001 over 1 day.",
+      "elapsed_seconds": 0.067,
+      "mission": {
+        "id": "mission-c65a302cdd58adfd",
+        "goal": "Prevent stockouts in Branch A PG-001 over 1 day.",
+        "status": "complete_no_action",
+        "created": "2026-12-04T08:52:47.591507+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "A"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 1,
+          "limit": 3,
+          "objective": "stockout",
+          "sku": "PG-001"
+        },
+        "trace": [
+          {
+            "id": 1,
+            "mission_id": "mission-c65a302cdd58adfd",
+            "at": "2026-12-04T08:52:47.592173+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "A"
+              ],
+              "horizon": 1,
+              "objective": "stockout",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "mission_id": "mission-c65a302cdd58adfd",
+            "at": "2026-12-04T08:52:47.605834+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "sku": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 8.61,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 2,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 3,
+            "mission_id": "mission-c65a302cdd58adfd",
+            "at": "2026-12-04T08:52:47.612009+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "horizon": 1,
+                "skus": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 5.76,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 4,
+            "mission_id": "mission-c65a302cdd58adfd",
+            "at": "2026-12-04T08:52:47.612326+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 0,
+              "evaluated_skus": 1,
+              "selected_count": 0,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 5,
+            "mission_id": "mission-c65a302cdd58adfd",
+            "at": "2026-12-04T08:52:47.612660+00:00",
+            "kind": "result",
+            "payload": {
+              "message": "No actionable risk found for this objective and horizon. No order created."
+            }
+          }
+        ],
+        "proposals": []
+      }
+    },
+    {
+      "case": "short-horizon",
+      "goal": "Prevent stockouts in Branch B PG-002 over 14 days.",
+      "elapsed_seconds": 0.072,
+      "mission": {
+        "id": "mission-1a456e5ae59c5778",
+        "goal": "Prevent stockouts in Branch B PG-002 over 14 days.",
+        "status": "awaiting_approval",
+        "created": "2026-12-04T08:52:47.656676+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "B"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 14,
+          "limit": 3,
+          "objective": "stockout",
+          "sku": "PG-002"
+        },
+        "trace": [
+          {
+            "id": 6,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.657331+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "B"
+              ],
+              "horizon": 14,
+              "objective": "stockout",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 7,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.677787+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 12.87,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 2,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 8,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.685637+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "horizon": 14,
+                "skus": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 7.35,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 9,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.686172+00:00",
+            "kind": "replan",
+            "payload": {
+              "add": [
+                "inventory.counterpart",
+                "demand.counterpart"
+              ],
+              "branch": "A",
+              "reason": "Observed risk requires cross-branch feasibility evidence."
+            }
+          },
+          {
+            "id": 10,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.688749+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 2.3,
+              "method": "GET",
+              "name": "inventory.counterpart",
+              "record_count": 4,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 11,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.691094+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "horizon": 14,
+                "skus": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 2.11,
+              "method": "GET",
+              "name": "demand.counterpart",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 12,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.691424+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 1,
+              "evaluated_skus": 1,
+              "selected_count": 1,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 13,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.695632+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "reorder",
+                "mission_id": "mission-1a456e5ae59c5778",
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 3.91,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 14,
+            "mission_id": "mission-1a456e5ae59c5778",
+            "at": "2026-12-04T08:52:47.695908+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-eae38259b2f9231e",
+              "status": "pending"
+            }
+          }
+        ],
+        "proposals": [
+          {
+            "id": "prop-eae38259b2f9231e",
+            "mission_id": "mission-1a456e5ae59c5778",
+            "payload": {
+              "allocations": [],
+              "alternatives": [
+                {
+                  "feasible": false,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 0,
+                  "reason": "No eligible donor surplus"
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 7,
+                  "max_qty": 38,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "B"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 14,
+                "limit": 3,
+                "objective": "stockout",
+                "sku": "PG-002"
+              },
+              "demand_revision": "1",
+              "destination": "B",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2027-08-13",
+                    "id": "PG-002-B-1",
+                    "qty": 3,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2027-08-15",
+                    "id": "PG-002-B-2",
+                    "qty": 4,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2027-09-28",
+                    "id": "PG-002-A-1",
+                    "qty": 1,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2027-09-30",
+                    "id": "PG-002-A-2",
+                    "qty": 2,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  }
+                ],
+                "forecast": {
+                  "branch": "B",
+                  "daily_rate": 3.178571,
+                  "expected_days": 28,
+                  "forecast_units": 44.5,
+                  "observed_days": 28,
+                  "sku": "PG-002",
+                  "sufficient": true
+                },
+                "horizon": 14,
+                "other_branch_risk": {
+                  "available": 3.0,
+                  "daily_rate": 5.464286,
+                  "days_of_cover": 0.55,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 0,
+                  "shortfall_units": 74
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 7.0,
+                  "daily_rate": 3.178571,
+                  "days_of_cover": 2.2,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 2,
+                  "shortfall_units": 38
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "reorder",
+              "priority": 98,
+              "qty": 38,
+              "reason": "Projected deficit of 38 units. Transfer infeasible: No eligible donor surplus",
+              "sku": "PG-002",
+              "source": null
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.694339+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "long-horizon",
+      "goal": "Prevent stockouts in Branch B PG-002 over 45 days.",
+      "elapsed_seconds": 0.071,
+      "mission": {
+        "id": "mission-5872a86503d6df43",
+        "goal": "Prevent stockouts in Branch B PG-002 over 45 days.",
+        "status": "awaiting_approval",
+        "created": "2026-12-04T08:52:47.728374+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "B"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 45,
+          "limit": 3,
+          "objective": "stockout",
+          "sku": "PG-002"
+        },
+        "trace": [
+          {
+            "id": 15,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.729035+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "B"
+              ],
+              "horizon": 45,
+              "objective": "stockout",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 16,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.742657+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 8.19,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 2,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 17,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.751208+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "horizon": 45,
+                "skus": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 8.16,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 18,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.751664+00:00",
+            "kind": "replan",
+            "payload": {
+              "add": [
+                "inventory.counterpart",
+                "demand.counterpart"
+              ],
+              "branch": "A",
+              "reason": "Observed risk requires cross-branch feasibility evidence."
+            }
+          },
+          {
+            "id": 19,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.755895+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 3.71,
+              "method": "GET",
+              "name": "inventory.counterpart",
+              "record_count": 4,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 20,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.758604+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "horizon": 45,
+                "skus": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 2.43,
+              "method": "GET",
+              "name": "demand.counterpart",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 21,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.758999+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 1,
+              "evaluated_skus": 1,
+              "selected_count": 1,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 22,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.762332+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "reorder",
+                "mission_id": "mission-5872a86503d6df43",
+                "sku": "PG-002"
+              },
+              "attempt": 1,
+              "duration_ms": 2.74,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 23,
+            "mission_id": "mission-5872a86503d6df43",
+            "at": "2026-12-04T08:52:47.762547+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-d86bcd6beb8d23fb",
+              "status": "pending"
+            }
+          }
+        ],
+        "proposals": [
+          {
+            "id": "prop-d86bcd6beb8d23fb",
+            "mission_id": "mission-5872a86503d6df43",
+            "payload": {
+              "allocations": [],
+              "alternatives": [
+                {
+                  "feasible": false,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 0,
+                  "reason": "No eligible donor surplus"
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 7,
+                  "max_qty": 137,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "B"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 45,
+                "limit": 3,
+                "objective": "stockout",
+                "sku": "PG-002"
+              },
+              "demand_revision": "1",
+              "destination": "B",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2027-08-13",
+                    "id": "PG-002-B-1",
+                    "qty": 3,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2027-08-15",
+                    "id": "PG-002-B-2",
+                    "qty": 4,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2027-09-28",
+                    "id": "PG-002-A-1",
+                    "qty": 1,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2027-09-30",
+                    "id": "PG-002-A-2",
+                    "qty": 2,
+                    "reserved": 0,
+                    "sku": "PG-002"
+                  }
+                ],
+                "forecast": {
+                  "branch": "B",
+                  "daily_rate": 3.178571,
+                  "expected_days": 28,
+                  "forecast_units": 143.04,
+                  "observed_days": 28,
+                  "sku": "PG-002",
+                  "sufficient": true
+                },
+                "horizon": 45,
+                "other_branch_risk": {
+                  "available": 3.0,
+                  "daily_rate": 5.464286,
+                  "days_of_cover": 0.55,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 0,
+                  "shortfall_units": 243
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 7.0,
+                  "daily_rate": 3.178571,
+                  "days_of_cover": 2.2,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 2,
+                  "shortfall_units": 137
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "reorder",
+              "priority": 98,
+              "qty": 137,
+              "reason": "Projected deficit of 137 units. Transfer infeasible: No eligible donor surplus",
+              "sku": "PG-002",
+              "source": null
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.760832+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "non-fixture",
+      "goal": "Prevent stockouts in Branch B PG-157 over 23 days.",
+      "elapsed_seconds": 0.063,
+      "mission": {
+        "id": "mission-deb11bb63db94695",
+        "goal": "Prevent stockouts in Branch B PG-157 over 23 days.",
+        "status": "complete_no_action",
+        "created": "2026-12-04T08:52:47.799533+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "B"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 23,
+          "limit": 3,
+          "objective": "stockout",
+          "sku": "PG-157"
+        },
+        "trace": [
+          {
+            "id": 24,
+            "mission_id": "mission-deb11bb63db94695",
+            "at": "2026-12-04T08:52:47.800115+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "B"
+              ],
+              "horizon": 23,
+              "objective": "stockout",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 25,
+            "mission_id": "mission-deb11bb63db94695",
+            "at": "2026-12-04T08:52:47.813213+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "sku": "PG-157"
+              },
+              "attempt": 1,
+              "duration_ms": 8.24,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 2,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 26,
+            "mission_id": "mission-deb11bb63db94695",
+            "at": "2026-12-04T08:52:47.819820+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "horizon": 23,
+                "skus": "PG-157"
+              },
+              "attempt": 1,
+              "duration_ms": 6.28,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 27,
+            "mission_id": "mission-deb11bb63db94695",
+            "at": "2026-12-04T08:52:47.820170+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 0,
+              "evaluated_skus": 1,
+              "selected_count": 0,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 28,
+            "mission_id": "mission-deb11bb63db94695",
+            "at": "2026-12-04T08:52:47.820568+00:00",
+            "kind": "result",
+            "payload": {
+              "message": "No actionable risk found for this objective and horizon. No order created."
+            }
+          }
+        ],
+        "proposals": []
+      }
+    },
+    {
+      "case": "expiry",
+      "goal": "Identify expiry waste in Branch A PG-003 over 30 days.",
+      "elapsed_seconds": 0.059,
+      "mission": {
+        "id": "mission-f033a63951059304",
+        "goal": "Identify expiry waste in Branch A PG-003 over 30 days.",
+        "status": "awaiting_approval",
+        "created": "2026-12-04T08:52:47.861834+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "A"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 30,
+          "limit": 3,
+          "objective": "expiry",
+          "sku": "PG-003"
+        },
+        "trace": [
+          {
+            "id": 29,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.863043+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "A"
+              ],
+              "horizon": 30,
+              "objective": "expiry",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 30,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.874198+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "sku": "PG-003"
+              },
+              "attempt": 1,
+              "duration_ms": 7.1,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 2,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 31,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.880578+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "horizon": 30,
+                "skus": "PG-003"
+              },
+              "attempt": 1,
+              "duration_ms": 6.13,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 32,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.880995+00:00",
+            "kind": "replan",
+            "payload": {
+              "add": [
+                "inventory.counterpart",
+                "demand.counterpart"
+              ],
+              "branch": "B",
+              "reason": "Observed risk requires cross-branch feasibility evidence."
+            }
+          },
+          {
+            "id": 33,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.883579+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "sku": "PG-003"
+              },
+              "attempt": 1,
+              "duration_ms": 2.38,
+              "method": "GET",
+              "name": "inventory.counterpart",
+              "record_count": 4,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 34,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.885897+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "horizon": 30,
+                "skus": "PG-003"
+              },
+              "attempt": 1,
+              "duration_ms": 2.1,
+              "method": "GET",
+              "name": "demand.counterpart",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 35,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.886404+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 1,
+              "evaluated_skus": 1,
+              "selected_count": 1,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 36,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.889049+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "alert",
+                "mission_id": "mission-f033a63951059304",
+                "sku": "PG-003"
+              },
+              "attempt": 1,
+              "duration_ms": 2.44,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 37,
+            "mission_id": "mission-f033a63951059304",
+            "at": "2026-12-04T08:52:47.889239+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-1789d3f27c80df30",
+              "status": "pending"
+            }
+          }
+        ],
+        "proposals": [
+          {
+            "id": "prop-1789d3f27c80df30",
+            "mission_id": "mission-f033a63951059304",
+            "payload": {
+              "allocations": [],
+              "alternatives": [
+                {
+                  "feasible": false,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 0,
+                  "reason": "No eligible donor surplus"
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 8,
+                  "max_qty": 55,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "A"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 30,
+                "limit": 3,
+                "objective": "expiry",
+                "sku": "PG-003"
+              },
+              "demand_revision": "1",
+              "destination": "A",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2026-11-30",
+                    "id": "PG-003-A-1",
+                    "qty": 90,
+                    "reserved": 0,
+                    "sku": "PG-003"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-02",
+                    "id": "PG-003-A-2",
+                    "qty": 90,
+                    "reserved": 0,
+                    "sku": "PG-003"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2026-12-07",
+                    "id": "PG-003-B-1",
+                    "qty": 90,
+                    "reserved": 0,
+                    "sku": "PG-003"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2026-12-09",
+                    "id": "PG-003-B-2",
+                    "qty": 90,
+                    "reserved": 0,
+                    "sku": "PG-003"
+                  }
+                ],
+                "forecast": {
+                  "branch": "A",
+                  "daily_rate": 1.821429,
+                  "expected_days": 28,
+                  "forecast_units": 54.64,
+                  "observed_days": 28,
+                  "sku": "PG-003",
+                  "sufficient": true
+                },
+                "horizon": 30,
+                "other_branch_risk": {
+                  "available": 180.0,
+                  "daily_rate": 1.892857,
+                  "days_of_cover": 95.09,
+                  "expired_now": 0,
+                  "expiry_loss_units": 166.75,
+                  "first_shortfall_day": 7,
+                  "shortfall_units": 44
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 0,
+                  "daily_rate": 1.821429,
+                  "days_of_cover": 0.0,
+                  "expired_now": 180.0,
+                  "expiry_loss_units": 180.0,
+                  "first_shortfall_day": 0,
+                  "shortfall_units": 55
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "alert",
+              "priority": 110,
+              "qty": 0,
+              "reason": "Expiry review: 180 already expired units; 180 projected expiry loss. Staff must quarantine/dispose under local policy; system never dispenses or moves stock.",
+              "sku": "PG-003",
+              "source": null
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.887916+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "transfer",
+      "goal": "Protect both branches from stockouts and expiry for PG-001 over 30 days.",
+      "elapsed_seconds": 0.061,
+      "mission": {
+        "id": "mission-3fc2c1bab2942808",
+        "goal": "Protect both branches from stockouts and expiry for PG-001 over 30 days.",
+        "status": "awaiting_approval",
+        "created": "2026-12-04T08:52:47.920805+00:00",
+        "error": null,
+        "config": {
+          "branches": [
+            "A",
+            "B"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 30,
+          "limit": 3,
+          "objective": "protect",
+          "sku": "PG-001"
+        },
+        "trace": [
+          {
+            "id": 38,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.921306+00:00",
+            "kind": "plan",
+            "payload": {
+              "branches": [
+                "A",
+                "B"
+              ],
+              "horizon": 30,
+              "objective": "protect",
+              "steps": [
+                "Inspect selected inventory",
+                "Select demand evidence from observed SKUs",
+                "Expand to counterpart branch only if risk or imbalance warrants it",
+                "Compare constrained actions",
+                "Request pharmacist review"
+              ]
+            }
+          },
+          {
+            "id": 39,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.932472+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "sku": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 6.58,
+              "method": "GET",
+              "name": "inventory.snapshot",
+              "record_count": 4,
+              "revision": "1",
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/snapshot"
+            }
+          },
+          {
+            "id": 40,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.937930+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "A",
+                "horizon": 30,
+                "skus": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 5.14,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 41,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.940313+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "branch": "B",
+                "horizon": 30,
+                "skus": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 2.11,
+              "method": "GET",
+              "name": "demand.forecast",
+              "record_count": 1,
+              "revision": "1",
+              "source_rows": 28,
+              "status": 200,
+              "url": "http://127.0.0.1:18102/forecast"
+            }
+          },
+          {
+            "id": 42,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.940833+00:00",
+            "kind": "assessment",
+            "payload": {
+              "candidate_count": 3,
+              "evaluated_skus": 1,
+              "selected_count": 3,
+              "selection": "Highest urgency, then stable SKU/branch tie-break; maximum three review cards."
+            }
+          },
+          {
+            "id": 43,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.943312+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "transfer",
+                "mission_id": "mission-3fc2c1bab2942808",
+                "sku": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 2.27,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 44,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.943564+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-a4422921d5c8994f",
+              "status": "pending"
+            }
+          },
+          {
+            "id": 45,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.945877+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "reorder",
+                "mission_id": "mission-3fc2c1bab2942808",
+                "sku": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 2.01,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 46,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.946195+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-04af0cc13ae0f3ba",
+              "status": "pending"
+            }
+          },
+          {
+            "id": 47,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.948396+00:00",
+            "kind": "tool",
+            "payload": {
+              "arguments": {
+                "kind": "alert",
+                "mission_id": "mission-3fc2c1bab2942808",
+                "sku": "PG-001"
+              },
+              "attempt": 1,
+              "duration_ms": 2.0,
+              "method": "POST",
+              "name": "inventory.propose",
+              "record_count": 0,
+              "revision": null,
+              "source_rows": null,
+              "status": 200,
+              "url": "http://127.0.0.1:18101/proposals"
+            }
+          },
+          {
+            "id": 48,
+            "mission_id": "mission-3fc2c1bab2942808",
+            "at": "2026-12-04T08:52:47.948588+00:00",
+            "kind": "approval_gate",
+            "payload": {
+              "message": "Agent has no reviewer credential. Human decision required.",
+              "proposal_id": "prop-758b264a42c78a02",
+              "status": "pending"
+            }
+          }
+        ],
+        "proposals": [
+          {
+            "id": "prop-758b264a42c78a02",
+            "mission_id": "mission-3fc2c1bab2942808",
+            "payload": {
+              "allocations": [],
+              "alternatives": [
+                {
+                  "feasible": false,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 0,
+                  "reason": "No eligible donor surplus"
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 6,
+                  "max_qty": 8,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "A",
+                  "B"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 30,
+                "limit": 3,
+                "objective": "protect",
+                "sku": "PG-001"
+              },
+              "demand_revision": "1",
+              "destination": "A",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-22",
+                    "id": "PG-001-A-1",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-24",
+                    "id": "PG-001-A-2",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2027-05-31",
+                    "id": "PG-001-B-1",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2027-06-02",
+                    "id": "PG-001-B-2",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "forecast": {
+                  "branch": "A",
+                  "daily_rate": 0.928571,
+                  "expected_days": 28,
+                  "forecast_units": 27.86,
+                  "observed_days": 28,
+                  "sku": "PG-001",
+                  "sufficient": true
+                },
+                "horizon": 30,
+                "other_branch_risk": {
+                  "available": 12.0,
+                  "daily_rate": 8.642857,
+                  "days_of_cover": 1.39,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 1,
+                  "shortfall_units": 248
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 260.0,
+                  "daily_rate": 0.928571,
+                  "days_of_cover": 280.0,
+                  "expired_now": 0,
+                  "expiry_loss_units": 239.57,
+                  "first_shortfall_day": 22,
+                  "shortfall_units": 8
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "alert",
+              "priority": 70,
+              "qty": 0,
+              "reason": "Expiry review: 0 already expired units; 239.57 projected expiry loss. Staff must quarantine/dispose under local policy; system never dispenses or moves stock.",
+              "sku": "PG-001",
+              "source": null
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.947506+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          },
+          {
+            "id": "prop-04af0cc13ae0f3ba",
+            "mission_id": "mission-3fc2c1bab2942808",
+            "payload": {
+              "allocations": [],
+              "alternatives": [
+                {
+                  "feasible": false,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 0,
+                  "reason": "No eligible donor surplus"
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 6,
+                  "max_qty": 8,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "A",
+                  "B"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 30,
+                "limit": 3,
+                "objective": "protect",
+                "sku": "PG-001"
+              },
+              "demand_revision": "1",
+              "destination": "A",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-22",
+                    "id": "PG-001-A-1",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-24",
+                    "id": "PG-001-A-2",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2027-05-31",
+                    "id": "PG-001-B-1",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2027-06-02",
+                    "id": "PG-001-B-2",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "forecast": {
+                  "branch": "A",
+                  "daily_rate": 0.928571,
+                  "expected_days": 28,
+                  "forecast_units": 27.86,
+                  "observed_days": 28,
+                  "sku": "PG-001",
+                  "sufficient": true
+                },
+                "horizon": 30,
+                "other_branch_risk": {
+                  "available": 12.0,
+                  "daily_rate": 8.642857,
+                  "days_of_cover": 1.39,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 1,
+                  "shortfall_units": 248
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 260.0,
+                  "daily_rate": 0.928571,
+                  "days_of_cover": 280.0,
+                  "expired_now": 0,
+                  "expiry_loss_units": 239.57,
+                  "first_shortfall_day": 22,
+                  "shortfall_units": 8
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "reorder",
+              "priority": 78,
+              "qty": 8,
+              "reason": "Projected deficit of 8 units. Transfer infeasible: No eligible donor surplus",
+              "sku": "PG-001",
+              "source": null
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.944833+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          },
+          {
+            "id": "prop-a4422921d5c8994f",
+            "mission_id": "mission-3fc2c1bab2942808",
+            "payload": {
+              "allocations": [
+                {
+                  "batch_id": "PG-001-A-1",
+                  "qty": 130
+                },
+                {
+                  "batch_id": "PG-001-A-2",
+                  "qty": 30
+                }
+              ],
+              "alternatives": [
+                {
+                  "feasible": true,
+                  "kind": "transfer",
+                  "lead_days": 2,
+                  "max_qty": 160,
+                  "reason": "Transfer does not increase donor projected shortfall; recipient can use it before expiry."
+                },
+                {
+                  "feasible": true,
+                  "kind": "reorder",
+                  "lead_days": 6,
+                  "max_qty": 248,
+                  "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+                }
+              ],
+              "config": {
+                "branches": [
+                  "A",
+                  "B"
+                ],
+                "engine": "constraint-based goal planner v1",
+                "horizon": 30,
+                "limit": 3,
+                "objective": "protect",
+                "sku": "PG-001"
+              },
+              "demand_revision": "1",
+              "destination": "B",
+              "evidence": {
+                "as_of": "2026-12-02",
+                "batches": [
+                  {
+                    "branch": "B",
+                    "expiry": "2027-05-31",
+                    "id": "PG-001-B-1",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "B",
+                    "expiry": "2027-06-02",
+                    "id": "PG-001-B-2",
+                    "qty": 6,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "donor_batches": [
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-22",
+                    "id": "PG-001-A-1",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  },
+                  {
+                    "branch": "A",
+                    "expiry": "2026-12-24",
+                    "id": "PG-001-A-2",
+                    "qty": 130,
+                    "reserved": 0,
+                    "sku": "PG-001"
+                  }
+                ],
+                "forecast": {
+                  "branch": "B",
+                  "daily_rate": 8.642857,
+                  "expected_days": 28,
+                  "forecast_units": 259.29,
+                  "observed_days": 28,
+                  "sku": "PG-001",
+                  "sufficient": true
+                },
+                "horizon": 30,
+                "other_branch_risk": {
+                  "available": 260.0,
+                  "daily_rate": 0.928571,
+                  "days_of_cover": 280.0,
+                  "expired_now": 0,
+                  "expiry_loss_units": 239.57,
+                  "first_shortfall_day": 22,
+                  "shortfall_units": 8
+                },
+                "outstanding_inbound_units": 0,
+                "risk": {
+                  "available": 12.0,
+                  "daily_rate": 8.642857,
+                  "days_of_cover": 1.39,
+                  "expired_now": 0,
+                  "expiry_loss_units": 0.0,
+                  "first_shortfall_day": 1,
+                  "shortfall_units": 248
+                },
+                "safety_flags": {
+                  "cold_chain": false,
+                  "regulated": false
+                }
+              },
+              "inventory_revision": "1",
+              "kind": "transfer",
+              "priority": 119,
+              "qty": 160,
+              "reason": "Transfer does not increase donor projected shortfall; recipient can use it before expiry.",
+              "sku": "PG-001",
+              "source": "A"
+            },
+            "status": "pending",
+            "created": "2026-12-04T08:52:47.942212+00:00",
+            "decision_at": null,
+            "reviewer": null,
+            "reason": null,
+            "order_id": null
+          }
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "orders_before_approval": 0,
+    "agent_approval_http": 403,
+    "horizon_quantities": {
+      "14_days": 38,
+      "45_days": 137
+    },
+    "approved_order_id": "ord-a0d9d8a0b78d10b6",
+    "duplicate_approval_same_id": true,
+    "rejection_http": 200,
+    "invalid_branch_http": 422,
+    "orders_after_approval_and_rejection": 1,
+    "notification_messages": 1,
+    "order_survives_inventory_restart": true
+  },
+  "orders": [
+    {
+      "id": "ord-a0d9d8a0b78d10b6",
+      "proposal_id": "prop-a4422921d5c8994f",
+      "payload": {
+        "allocations": [
+          {
+            "batch_id": "PG-001-A-1",
+            "qty": 130
+          },
+          {
+            "batch_id": "PG-001-A-2",
+            "qty": 30
+          }
+        ],
+        "alternatives": [
+          {
+            "feasible": true,
+            "kind": "transfer",
+            "lead_days": 2,
+            "max_qty": 160,
+            "reason": "Transfer does not increase donor projected shortfall; recipient can use it before expiry."
+          },
+          {
+            "feasible": true,
+            "kind": "reorder",
+            "lead_days": 6,
+            "max_qty": 248,
+            "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage."
+          }
+        ],
+        "config": {
+          "branches": [
+            "A",
+            "B"
+          ],
+          "engine": "constraint-based goal planner v1",
+          "horizon": 30,
+          "limit": 3,
+          "objective": "protect",
+          "sku": "PG-001"
+        },
+        "demand_revision": "1",
+        "destination": "B",
+        "evidence": {
+          "as_of": "2026-12-02",
+          "batches": [
+            {
+              "branch": "B",
+              "expiry": "2027-05-31",
+              "id": "PG-001-B-1",
+              "qty": 6,
+              "reserved": 0,
+              "sku": "PG-001"
+            },
+            {
+              "branch": "B",
+              "expiry": "2027-06-02",
+              "id": "PG-001-B-2",
+              "qty": 6,
+              "reserved": 0,
+              "sku": "PG-001"
+            }
+          ],
+          "donor_batches": [
+            {
+              "branch": "A",
+              "expiry": "2026-12-22",
+              "id": "PG-001-A-1",
+              "qty": 130,
+              "reserved": 0,
+              "sku": "PG-001"
+            },
+            {
+              "branch": "A",
+              "expiry": "2026-12-24",
+              "id": "PG-001-A-2",
+              "qty": 130,
+              "reserved": 0,
+              "sku": "PG-001"
+            }
+          ],
+          "forecast": {
+            "branch": "B",
+            "daily_rate": 8.642857,
+            "expected_days": 28,
+            "forecast_units": 259.29,
+            "observed_days": 28,
+            "sku": "PG-001",
+            "sufficient": true
+          },
+          "horizon": 30,
+          "other_branch_risk": {
+            "available": 260.0,
+            "daily_rate": 0.928571,
+            "days_of_cover": 280.0,
+            "expired_now": 0,
+            "expiry_loss_units": 239.57,
+            "first_shortfall_day": 22,
+            "shortfall_units": 8
+          },
+          "outstanding_inbound_units": 0,
+          "risk": {
+            "available": 12.0,
+            "daily_rate": 8.642857,
+            "days_of_cover": 1.39,
+            "expired_now": 0,
+            "expiry_loss_units": 0.0,
+            "first_shortfall_day": 1,
+            "shortfall_units": 248
+          },
+          "safety_flags": {
+            "cold_chain": false,
+            "regulated": false
+          }
+        },
+        "inventory_revision": "1",
+        "kind": "transfer",
+        "priority": 119,
+        "qty": 160,
+        "reason": "Transfer does not increase donor projected shortfall; recipient can use it before expiry.",
+        "sku": "PG-001",
+        "source": "A"
+      },
+      "status": "approved_administrative",
+      "created": "2026-12-04T08:52:48.053572+00:00",
+      "reviewer": "demo-pharmacist"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-5fc34e12c9f01502",
+      "order_id": "ord-a0d9d8a0b78d10b6",
+      "payload": "{\"destination\":\"B\",\"kind\":\"transfer\",\"order_id\":\"ord-a0d9d8a0b78d10b6\",\"qty\":160,\"sku\":\"PG-001\",\"synthetic\":true}",
+      "created": "2026-12-04T08:52:48.060780+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "id": "evt-051903c05ba331e4",
+      "at": "2026-12-04T08:52:48.146228+00:00",
+      "kind": "human_rejected",
+      "subject": "prop-236fac17d13c7839",
+      "payload": {
+        "order_id": null,
+        "reason": "Integration test reviewer decision",
+        "reviewer": "demo-pharmacist"
+      }
+    },
+    {
+      "id": "evt-bef4c803c9aa52bb",
+      "at": "2026-12-04T08:52:48.103918+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-236fac17d13c7839",
+      "payload": {
+        "kind": "reorder",
+        "mission_id": "mission-434e300e18cccba2"
+      }
+    },
+    {
+      "id": "evt-486a6da790dcbf07",
+      "at": "2026-12-04T08:52:48.061721+00:00",
+      "kind": "notification_attempt",
+      "subject": "ord-a0d9d8a0b78d10b6",
+      "payload": {
+        "status": "delivered_local_inbox"
+      }
+    },
+    {
+      "id": "evt-466810a661375a9c",
+      "at": "2026-12-04T08:52:48.053778+00:00",
+      "kind": "human_approved",
+      "subject": "prop-a4422921d5c8994f",
+      "payload": {
+        "order_id": "ord-a0d9d8a0b78d10b6",
+        "reason": "Integration test reviewer decision",
+        "reviewer": "demo-pharmacist"
+      }
+    },
+    {
+      "id": "evt-c0dade428655ca85",
+      "at": "2026-12-04T08:52:48.053731+00:00",
+      "kind": "order_committed",
+      "subject": "ord-a0d9d8a0b78d10b6",
+      "payload": {
+        "physical_stock_changed": false,
+        "proposal_id": "prop-a4422921d5c8994f"
+      }
+    },
+    {
+      "id": "evt-8ff1d4f939fbf3dc",
+      "at": "2026-12-04T08:52:47.947526+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-758b264a42c78a02",
+      "payload": {
+        "kind": "alert",
+        "mission_id": "mission-3fc2c1bab2942808"
+      }
+    },
+    {
+      "id": "evt-9804e58e0facc337",
+      "at": "2026-12-04T08:52:47.944859+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-04af0cc13ae0f3ba",
+      "payload": {
+        "kind": "reorder",
+        "mission_id": "mission-3fc2c1bab2942808"
+      }
+    },
+    {
+      "id": "evt-9b47ea86cceb690a",
+      "at": "2026-12-04T08:52:47.942237+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-a4422921d5c8994f",
+      "payload": {
+        "kind": "transfer",
+        "mission_id": "mission-3fc2c1bab2942808"
+      }
+    },
+    {
+      "id": "evt-92f8633224d17f36",
+      "at": "2026-12-04T08:52:47.887962+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-1789d3f27c80df30",
+      "payload": {
+        "kind": "alert",
+        "mission_id": "mission-f033a63951059304"
+      }
+    },
+    {
+      "id": "evt-bff0acb01a595e7e",
+      "at": "2026-12-04T08:52:47.760861+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-d86bcd6beb8d23fb",
+      "payload": {
+        "kind": "reorder",
+        "mission_id": "mission-5872a86503d6df43"
+      }
+    },
+    {
+      "id": "evt-c4288c461b488a61",
+      "at": "2026-12-04T08:52:47.694384+00:00",
+      "kind": "proposal_created",
+      "subject": "prop-eae38259b2f9231e",
+      "payload": {
+        "kind": "reorder",
+        "mission_id": "mission-1a456e5ae59c5778"
+      }
+    }
+  ],
+  "result": "PASS"
+}

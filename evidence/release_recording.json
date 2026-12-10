@@ -1,0 +1,16 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "format": {
+    "duration": "59.840000"
+  },
+  "label": "Real continuous browser footage; automated test driver, not final human submission video",
+  "edition": "1.0.1"
+}
