@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from fastapi import FastAPI, Depends, HTTPException, Body, Query
 from .common import evidence_write_lock, db, rows, metadata, reviewer_auth, digest, now, uid
 
-app = FastAPI(title="PHARMA GUARDIAN Demand / CSV Service", version="1.0.0")
+app = FastAPI(title="PHARMA GUARDIAN Demand / CSV Service", version="2.0.0")
 
 
 @app.get("/health")

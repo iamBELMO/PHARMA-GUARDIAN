@@ -1,6 +1,6 @@
 # Human-operated competition video: 6–7 minutes
 
-**Deliverable status:** an actual continuous automated browser test recording is included in `evidence/AUTOMATED_ACCEPTANCE_RECORDING.webm`. It shows real running services and database effects, but the reviewer clicks are test automation, explicitly labeled on screen. **Record this final video yourself to demonstrate a real human decision. Do not submit the automated recording as proof of human authorization.**
+**Deliverable status:** a historical v1 continuous automated browser test recording is included in `evidence/AUTOMATED_ACCEPTANCE_RECORDING.webm`. It shows real running services and database effects, but the reviewer clicks are test automation, explicitly labeled on screen. **Record this final video yourself to demonstrate a real human decision. Do not submit the automated recording as proof of human authorization.**
 
 Record the application window or full screen using Pop!_OS's available screen recorder or OBS. Enable your microphone if you want narration. Do not splice fabricated outcomes or replace the UI with slides. Keep the final file ≤10 minutes. Open/unlock the reviewer before recording so the key never appears; do not show the credentials file or terminal key output.
 

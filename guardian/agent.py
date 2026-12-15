@@ -5,6 +5,7 @@ import os
 import time
 from .common import db, canonical, now, INVENTORY, DEMAND
 from .policy import analyze
+from .impact import compare
 import httpx
 
 
@@ -111,6 +112,8 @@ class Controller:
                 stock = await self.call(
                     client, "inventory.snapshot", INVENTORY + "/snapshot", params
                 )
+                if stock.get("scenario"):
+                    trace(self.id, "scenario", stock["scenario"])
                 skus = [m["sku"] for m in stock["medicines"]]
                 forecasts = {}
                 demand_revision = None
@@ -203,6 +206,7 @@ class Controller:
                         },
                     )
                 for p in chosen:
+                    p["impact"] = compare(p, config.get("unit_cost", 1.0))
                     created = await self.call(
                         client,
                         "inventory.propose",

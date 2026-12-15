@@ -3,7 +3,7 @@
 **Team:** BELMO  
 **Project:** PHARMA GUARDIAN  
 **Category:** Team-generated synthetic data  
-**Date:** December 4, 2026 — submission edition 1.0.1
+**Date:** December 15, 2026 — submission edition 2.0.0
 
 All operational records used by this prototype are synthetic. No real patients, customers, pharmacy staff, prescriptions, transactions, pharmacy inventories or identifiable health information are included. No consent-bearing third-party private dataset is used. Fictional reviewer alias: `demo-pharmacist`.
 

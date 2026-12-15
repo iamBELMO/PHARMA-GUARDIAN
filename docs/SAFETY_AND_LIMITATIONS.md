@@ -19,7 +19,7 @@ This is a trusted-local demonstration. Processes share an OS account and filesys
 
 The parser is limited to documented English inventory vocabulary plus structured overrides. It does not understand arbitrary intent, nuanced constraints, medical text, or general prompt instructions. Unsupported requests are rejected when recognized, and no clinical execution mechanism exists regardless of wording. All displayed quantities are synthetic estimates.
 
-There is no LLM, model training, PostgreSQL driver, React build, production cloud deployment, real pharmacy connector, SMS/email delivery, supplier purchase, physical fulfillment, dispensing or order cancellation. No GPU is needed. These implementation changes reduce dependencies while preserving the accepted scope.
+Qwen2.5 1.5B is an optional input helper. There is no model training, PostgreSQL driver, React build, production cloud deployment, real pharmacy connector, SMS/email delivery, supplier purchase, physical fulfillment, dispensing or order cancellation. No GPU is needed. These implementation changes reduce dependencies while preserving the accepted scope.
 
 Outstanding administrative inbound quantities are counted to avoid repeated procurement suggestions, but their actual arrival/fulfillment is not modeled. No promised stockout avoidance is inferred from approval. Only three highest-priority candidates are surfaced per mission. The global revision guard is conservative: one approved order can stale other proposals, even for unrelated SKUs. Rerun before approving another.
 

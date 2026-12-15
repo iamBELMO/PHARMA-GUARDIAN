@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PHARMA GUARDIAN Mission API",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "paths": {
     "/api/auth/reviewer": {
@@ -502,6 +502,133 @@
           }
         }
       }
+    },
+    "/api/interpret": {
+      "post": {
+        "summary": "Interpret Goal",
+        "operationId": "interpret_goal_api_interpret_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scenario": {
+      "put": {
+        "summary": "Scenario",
+        "operationId": "scenario_api_scenario_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scenario"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/missions/{ident}/replan": {
+      "post": {
+        "summary": "Replan",
+        "operationId": "replan_api_missions__ident__replan_post",
+        "parameters": [
+          {
+            "name": "ident",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ident"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -526,6 +653,13 @@
             "maxLength": 1000,
             "minLength": 5,
             "title": "Goal"
+          },
+          "unit_cost": {
+            "type": "number",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Unit Cost",
+            "default": 1.0
           },
           "horizon": {
             "anyOf": [
@@ -591,6 +725,50 @@
           "goal"
         ],
         "title": "Mission"
+      },
+      "Scenario": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "baseline",
+              "surge",
+              "supplier",
+              "expiry",
+              "discrepancy",
+              "outage"
+            ],
+            "title": "Kind"
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "^PG-[0-9]{3}$",
+            "title": "Sku"
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ],
+            "title": "Branch"
+          },
+          "percent": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Percent",
+            "default": 75
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "sku",
+          "branch"
+        ],
+        "title": "Scenario"
       },
       "ValidationError": {
         "properties": {

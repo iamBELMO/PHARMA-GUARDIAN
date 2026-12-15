@@ -1,3 +1,17 @@
+# PHARMA GUARDIAN 2.0.0 · 15 December 2026
+
+Agent Workspace shows the actual tool history, branch evidence and alternatives. Scenario lab can invalidate earlier approvals and launch a linked investigation. The impact panel simulates one hypothetical receipt. See README for assumptions, the test case and the optional model.
+
+- Linux Python 3.12.16, Chromium 134, 57 tests passed in 49.50 seconds. See `evidence/v2_pytest.xml`. The separate clean install and restart run is in `evidence/clean_install.json`.
+- `scripts/collect_judge_evidence.py` exercised live HTTP services and isolated SQLite databases. See `evidence/judge_acceptance.json`. A rejected action created no order. Automated review is a test only.
+- The reference PG-001 Branch B 30-day run selected 160 transfer units. Assuming receipt after two days, projected shortage fell from 248 to 88 units and combined expiry loss from 239.57 to 79.57. The first shortage still occurred on day index 1. Neither site was guaranteed full coverage. The donor discrepancy test changed the proposal to a reorder and the old approval returned HTTP 409.
+- Ollama 0.6.8 on CPU, qwen2.5:1.5b. Three live schema-constrained calls completed. Two returned an incorrect objective that the explicit parser overrode. See `evidence/language.json`. The model is optional and outputs need human inspection. No general language accuracy is claimed.
+- These tests did not certify Pop!_OS hardware or an unrestricted language interface. A team-operated recording and successful competition submission are separate steps.
+
+## Archived release 1.0.1
+
+The following historical notes, recordings and original manifest refer to the previous version.
+
 # PHARMA GUARDIAN 1.0.1 — submission edition
 
 Prepared December 4, 2026. Team BELMO. Pharmacy & Medicine.

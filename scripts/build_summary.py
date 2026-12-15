@@ -90,7 +90,7 @@ def table(data, widths):
 
 p("PHARMA GUARDIAN", "TitlePG")
 p(
-    "BELMO | RoboCraft 2.0.0 Phase 2 | Pharmacy &amp; Medicine<br/>Working MVP technical summary | 4 December 2026 | Release 1.0.1",
+    "BELMO | RoboCraft 2.0.0 Phase 2 | Pharmacy &amp; Medicine<br/>Working MVP technical summary | 15 December 2026 | Release 2.0.0",
     "SubPG",
 )
 h("01 / Scope and working outcome")
@@ -128,7 +128,7 @@ p(
     "A <b>constraint-based goal planner</b> parses objective, branch, SKU and horizon. It inspects target inventory and recent demand, then adds counterpart calls only when observed risk or a balance objective warrants them. Missing demand changes the path to an evidence-gap alert. It compares transfer, reorder and alert, ranks urgency, and presents at most three proposals. Unsupported inputs fail with a clear error."
 )
 p(
-    "No LLM or training is used. A 28-day moving average provides explainable demand estimates. A daily FEFO simulation removes expired stock and accumulates projected shortage. Forecast completeness requires all 28 daily records. This CPU-only engine was selected for reproducibility and low operational cost."
+    "Optional local Qwen2.5 1.5B via Ollama suggests filters for user inspection. Explicit supported goals take priority. The deterministic planner works independently for reproducibility. It uses a complete 28-day demand mean and daily first-expiry-first-out simulation. No training or paid model is needed."
 )
 h("04 / Human checkpoint and persistent action")
 p(
@@ -147,7 +147,7 @@ p(
 )
 h("06 / Actual implementation and measured results")
 p(
-    "<b>Implemented:</b> dashboard, four processes, adaptive tool calls, full synthetic data generator/export, CSV import, forecasts, proposals, credential-separated review, atomic orders/reservations, audit, test inbox, recovery scripts and API/browser tests. <b>41 tests passed</b> in the final build run (42.62 seconds), including real browser approval/rejection, mobile overflow checks, stale evidence, concurrency, outages and timeout handling. Clean-install results are recorded separately."
+    "<b>Implemented:</b> live agent timeline, branch comparisons, stress scenarios, replanning, impact projections, synthetic CSV import/export, persistent decisions and recovery. <b>57 tests passed</b> on Linux, including browser, concurrency, outages and stale approvals. A clean installation retained its order through a restart. In three optional model probes, explicit policy corrected two model intents."
 )
 table(
     [
@@ -169,17 +169,17 @@ p(
 )
 h("07 / Not implemented and deployment limits")
 p(
-    "<b>Not implemented:</b> PostgreSQL, React, LLM integration, real pharmacy/supplier APIs, email/SMS, physical fulfillment/cancellation, production identity, public hosting or real-world pharmacy validation. SQLite, vanilla JavaScript and a moving average replace the proposed implementation stack while preserving the accepted problem and scale."
+    "<b>Not implemented:</b> real pharmacy or supplier APIs, email/SMS, fulfillment, production identity, public hosting or field validation. SQLite, plain JavaScript and a moving average replace the proposed PostgreSQL, React and trained forecasting stack."
 )
 p(
-    "Trusted-local MVP: all processes share one OS account. Role separation is not an OS sandbox; a machine owner can read local credentials. No public exposure is supported. The simulation date is fixed until reset. Approved inbound drafts are not arrived stock, and actual lead-time fulfillment is not modeled. Build tests run on Linux/Python 3.12. The owner separately reported 37 tests passing on Pop!_OS 24.04 and demonstrated approval, rejection and inbox delivery; the final extraction still needs a laptop rehearsal."
+    "The local OS account controls all processes. The simulation date is fixed until reset. For PG-001, Branch B over 30 days, the proposed 160-unit transfer projects a shortage of 88 instead of 248 units if received after two days. This single-action estimate excludes other inbound drafts and assumes unchanged demand. Approval only reserves stock."
 )
 h("08 / Cost, data and submission status")
 p(
     "<b>Estimated incremental external operating cost: JOD 0/month</b> for the local offline configuration; no paid API is required. Hardware, electricity, initial internet download and development time are excluded. All operational data are team-generated synthetic; no real personal records are used."
 )
 p(
-    "Source, README, PDF, data statement and measured evidence are supplied. The browser recording is labeled <b>automated test footage</b>. Remaining team actions: final human-operated video, release rehearsal and pharmacy review, committee-accessible repository link, and submission by <b>15 December 2026, 23:59 Amman</b>. Nothing has been publicly published or submitted."
+    "A human-operated recording must show the goal, actual tool calls, explicit approval and resulting order. Automated test footage is for engineering review only. Submission deadline: 15 December 2026, 23:59 Amman."
 )
 p(
     "Sources: supplied Phase 1 proposal and official Phase 2 guide. Reproducible evidence and methods accompany the source.",

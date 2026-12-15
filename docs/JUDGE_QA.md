@@ -2,7 +2,7 @@
 
 **Why an agent rather than a chatbot?** It accepts an objective, selects evidence calls, conditionally expands its investigation, compares feasible actions, creates reviewable proposals and observes persistent effects after separate human authorization. There is no chat-only “done” response. Its autonomy is bounded, not general intelligence.
 
-**Which AI model?** No LLM. A constraint-based goal planner plus a 28-day moving average. This is auditable, runs on CPU, and has no paid-key dependency. We do not claim learned planning or model training.
+**Which AI model?** Optional Qwen2.5 1.5B via Ollama suggests filters. What decides? A constraint-based goal planner plus a 28-day moving average. This is auditable, runs on CPU, and has no paid-key dependency. We do not claim learned planning or model training.
 
 **Are the tools genuinely external?** Inventory, Demand/CSV and Notifications are independent local HTTP processes with separate APIs/databases. They are external to the orchestrator and return state-derived results. They are team-built services, not third-party cloud APIs. Show their ports, OpenAPI, access logs and a data-change test.
 

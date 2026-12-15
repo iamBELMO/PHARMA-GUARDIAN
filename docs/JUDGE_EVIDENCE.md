@@ -1,6 +1,6 @@
-# Judge evidence map — PHARMA GUARDIAN 1.0.1
+# Judge evidence map — PHARMA GUARDIAN 2.0.0
 
-**Team:** BELMO · **Track:** Pharmacy & Medicine · **Edition:** December 4, 2026
+**Team:** BELMO · **Track:** Pharmacy & Medicine · **Edition:** December 15, 2026
 
 Start with README and the two-page technical summary. This file indexes evidence; it does not replace the six mandatory submission components or predict a competition score.
 
@@ -19,12 +19,12 @@ Reproduce with `./.venv/bin/python scripts/collect_judge_evidence.py` after inst
 
 | Case | SKU / horizon | Tool calls | Computed proposals (units) | Elapsed seconds |
 |---|---|---:|---|---:|
-| no-risk | PG-001 / 1 days | 2 | No proposal | 0.067 |
-| short-horizon | PG-002 / 14 days | 5 | reorder 38 | 0.072 |
-| long-horizon | PG-002 / 45 days | 5 | reorder 137 | 0.071 |
+| no-risk | PG-001 / 1 days | 2 | No proposal | 0.062 |
+| short-horizon | PG-002 / 14 days | 5 | reorder 38 | 0.073 |
+| long-horizon | PG-002 / 45 days | 5 | reorder 137 | 0.063 |
 | non-fixture | PG-157 / 23 days | 2 | No proposal | 0.063 |
-| expiry | PG-003 / 30 days | 5 | alert 0 | 0.059 |
-| transfer | PG-001 / 30 days | 6 | alert 0, reorder 8, transfer 160 | 0.061 |
+| expiry | PG-003 / 30 days | 5 | alert 0 | 0.062 |
+| transfer | PG-001 / 30 days | 6 | alert 0, reorder 8, transfer 160 | 0.068 |
 
 The no-risk case makes two evidence calls and stops without an order. The shortage case makes target and counterpart evidence calls before proposing a reorder. PG-157 is outside the three intentionally crafted fixture SKUs; it is now a tested example, not a claim that every unseen input will succeed. Use arbitrary supported SKUs/horizons during judging.
 
@@ -42,6 +42,6 @@ The automated authorization experiment observed: zero orders before review; agen
 
 ## Source and claim discipline
 
-Authoritative competition rules: https://robocraft.ras-ju.com/ar/guide (checked December 4, 2026), plus the supplied Phase 2 PDF. Accepted scope: supplied Phase 1 proposal. The interpretation of team-built services as external to the orchestrator is disclosed explicitly; only the organizers determine rule acceptance. No claim of committee endorsement is made.
+Authoritative competition rules: https://robocraft.ras-ju.com/ar/guide (checked December 15, 2026), plus the supplied Phase 2 PDF. Accepted scope: supplied Phase 1 proposal. The interpretation of team-built services as external to the orchestrator is disclosed explicitly; only the organizers determine rule acceptance. No claim of committee endorsement is made.
 
 Read `PROBLEM_EVIDENCE.md` for published context, `VERIFICATION_REPORT.md` for measured results, and `SAFETY_AND_LIMITATIONS.md` for boundaries. The engine is not an LLM and does not understand unrestricted natural language. Its supported goal domain and structured overrides must be demonstrated honestly.

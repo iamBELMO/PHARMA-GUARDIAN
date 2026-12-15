@@ -7,7 +7,7 @@ Use the sections that match the actual platform form. This is not a new Phase 1 
 Team: BELMO
 Track: Pharmacy & Medicine
 Project: PHARMA GUARDIAN
-Release: 1.0.1 — local working MVP
+Release: 2.0.0 — local working MVP
 
 ## Short project description
 
@@ -19,7 +19,7 @@ Pharmacists and pharmacy managers need to assess stock, demand, expiry and branc
 
 ## Agent autonomy and tools
 
-A constraint-based planner interprets supported inventory goals, branch, SKU and planning horizon. After inspecting target inventory and demand, it conditionally adds counterpart-branch calls when risk warrants them. Missing demand produces an evidence-gap alert; unavailable tools block safely. It compares constrained candidates and presents up to three priority proposals. Inventory, Demand/CSV and Notifications are independently running, team-built HTTP services external to the orchestrator, not third-party cloud APIs. Outputs are computed from persistent database state. No LLM, pretrained model or paid model API is used.
+A constraint-based planner interprets supported inventory goals, branch, SKU and planning horizon. After inspecting target inventory and demand, it conditionally adds counterpart-branch calls when risk warrants them. Missing demand produces an evidence-gap alert; unavailable tools block safely. It compares constrained candidates and presents up to three priority proposals. Inventory, Demand/CSV and Notifications are independently running, team-built HTTP services external to the orchestrator, not third-party cloud APIs. Outputs are computed from persistent database state. Optional local Qwen2.5 1.5B suggests filters via Ollama. A deterministic engine controls decisions.
 
 ## Human checkpoint and external effect
 
@@ -31,11 +31,11 @@ All operational records are team-generated synthetic: two branches, 200 SKUs, 80
 
 ## Measured results
 
-The 400-series synthetic holdout evaluation uses 28 training days and 14 held-out days. Moving-average MAE for 14-day total demand is 4.155 units versus 12.5175 for a last-day naive baseline. In counterfactual inventory replay, shortage recall is 14/16 (87.5%) versus 4/16 (25%) for available stock below 20; precision is 82.35%. These results come from one synthetic seed, not a clinical study or a field deployment. The final build suite passed 41 tests in 42.62 seconds, including browser and real-service tests. The original version separately passed 37 tests on the owner's Pop!_OS laptop. Current evidence and provenance are listed in `docs/VERIFICATION_REPORT.md`.
+The 400-series synthetic holdout evaluation uses 28 training days and 14 held-out days. Moving-average MAE for 14-day total demand is 4.155 units versus 12.5175 for a last-day naive baseline. In counterfactual inventory replay, shortage recall is 14/16 (87.5%) versus 4/16 (25%) for available stock below 20; precision is 82.35%. These results come from one synthetic seed, not a clinical study or a field deployment. The final build suite passed 57 tests, including browser and real-service tests. The original version separately passed 37 tests on the owner's Pop!_OS laptop. Current evidence and provenance are listed in `docs/VERIFICATION_REPORT.md`.
 
 ## Implemented scope and limitations
 
-Implemented: goal interpretation, conditional tool selection, inventory/expiry analysis, CSV import, forecasting, proposals, verified reviewer unlock, explicit approval/rejection, persisted administrative orders, reservations, audit, local notifications and automated tests. Not implemented: real purchasing/fulfillment, treatment advice, real pharmacy connectors, production identity, public hosting, PostgreSQL, React or LLM integration. SQLite and vanilla JavaScript preserve the accepted problem and dataset scope while reducing setup dependencies.
+Implemented: goal interpretation, conditional tool selection, inventory/expiry analysis, CSV import, forecasting, proposals, verified reviewer unlock, explicit approval/rejection, persisted administrative orders, reservations, audit, local notifications and automated tests. Not implemented: real purchasing/fulfillment, treatment advice, real pharmacy connectors, production identity, public hosting, PostgreSQL or React. SQLite and vanilla JavaScript preserve the accepted problem and dataset scope while reducing setup dependencies.
 
 ## Operating cost
 

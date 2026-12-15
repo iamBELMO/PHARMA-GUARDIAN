@@ -9,9 +9,9 @@
 ```bash
 sudo apt update
 sudo apt install -y python3 python3-venv python3-pip unzip
-cd ~/Downloads
-unzip PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.zip
-cd pharma-guardian
+mkdir -p ~/Projects/guardian-v2
+unzip -n ~/Downloads/PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.zip -d ~/Projects/guardian-v2
+cd ~/Projects/guardian-v2/pharma-guardian
 chmod +x scripts/*.sh
 ./scripts/setup.sh
 code .
@@ -23,7 +23,7 @@ code .
 في طرفية ثانية:
 
 ```bash
-cd ~/Downloads/pharma-guardian
+cd ~/Projects/guardian-v2/pharma-guardian
 ./.venv/bin/python -m guardian.reviewer_key
 ```
 

@@ -1,5 +1,5 @@
 {
-  "release": "1.0.1",
+  "release": "2.0.0",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "simulation_date": "2026-12-02",
   "review_mode": "Automated acceptance; not a human decision recording",
@@ -7,28 +7,29 @@
     {
       "case": "no-risk",
       "goal": "Prevent stockouts in Branch A PG-001 over 1 day.",
-      "elapsed_seconds": 0.067,
+      "elapsed_seconds": 0.062,
       "mission": {
-        "id": "mission-c65a302cdd58adfd",
+        "id": "mission-490b72f5add080d2",
         "goal": "Prevent stockouts in Branch A PG-001 over 1 day.",
         "status": "complete_no_action",
-        "created": "2026-12-04T08:52:47.591507+00:00",
+        "created": "2026-12-15T10:22:52.220335+00:00",
         "error": null,
         "config": {
           "branches": [
             "A"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 1,
           "limit": 3,
           "objective": "stockout",
-          "sku": "PG-001"
+          "sku": "PG-001",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 1,
-            "mission_id": "mission-c65a302cdd58adfd",
-            "at": "2026-12-04T08:52:47.592173+00:00",
+            "mission_id": "mission-490b72f5add080d2",
+            "at": "2026-12-15T10:22:52.220941+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -47,8 +48,8 @@
           },
           {
             "id": 2,
-            "mission_id": "mission-c65a302cdd58adfd",
-            "at": "2026-12-04T08:52:47.605834+00:00",
+            "mission_id": "mission-490b72f5add080d2",
+            "at": "2026-12-15T10:22:52.234134+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -56,7 +57,7 @@
                 "sku": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 8.61,
+              "duration_ms": 9.18,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 2,
@@ -68,8 +69,8 @@
           },
           {
             "id": 3,
-            "mission_id": "mission-c65a302cdd58adfd",
-            "at": "2026-12-04T08:52:47.612009+00:00",
+            "mission_id": "mission-490b72f5add080d2",
+            "at": "2026-12-15T10:22:52.237798+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -78,7 +79,7 @@
                 "skus": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 5.76,
+              "duration_ms": 3.37,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -90,8 +91,8 @@
           },
           {
             "id": 4,
-            "mission_id": "mission-c65a302cdd58adfd",
-            "at": "2026-12-04T08:52:47.612326+00:00",
+            "mission_id": "mission-490b72f5add080d2",
+            "at": "2026-12-15T10:22:52.238089+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 0,
@@ -102,8 +103,8 @@
           },
           {
             "id": 5,
-            "mission_id": "mission-c65a302cdd58adfd",
-            "at": "2026-12-04T08:52:47.612660+00:00",
+            "mission_id": "mission-490b72f5add080d2",
+            "at": "2026-12-15T10:22:52.238458+00:00",
             "kind": "result",
             "payload": {
               "message": "No actionable risk found for this objective and horizon. No order created."
@@ -116,28 +117,29 @@
     {
       "case": "short-horizon",
       "goal": "Prevent stockouts in Branch B PG-002 over 14 days.",
-      "elapsed_seconds": 0.072,
+      "elapsed_seconds": 0.073,
       "mission": {
-        "id": "mission-1a456e5ae59c5778",
+        "id": "mission-bfad534558fc61d3",
         "goal": "Prevent stockouts in Branch B PG-002 over 14 days.",
         "status": "awaiting_approval",
-        "created": "2026-12-04T08:52:47.656676+00:00",
+        "created": "2026-12-15T10:22:52.280455+00:00",
         "error": null,
         "config": {
           "branches": [
             "B"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 14,
           "limit": 3,
           "objective": "stockout",
-          "sku": "PG-002"
+          "sku": "PG-002",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 6,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.657331+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.281007+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -156,8 +158,8 @@
           },
           {
             "id": 7,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.677787+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.304538+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -165,7 +167,7 @@
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 12.87,
+              "duration_ms": 9.11,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 2,
@@ -177,8 +179,8 @@
           },
           {
             "id": 8,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.685637+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.311600+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -187,7 +189,7 @@
                 "skus": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 7.35,
+              "duration_ms": 6.71,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -199,8 +201,8 @@
           },
           {
             "id": 9,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.686172+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.311996+00:00",
             "kind": "replan",
             "payload": {
               "add": [
@@ -213,15 +215,15 @@
           },
           {
             "id": 10,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.688749+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.314549+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 2.3,
+              "duration_ms": 2.32,
               "method": "GET",
               "name": "inventory.counterpart",
               "record_count": 4,
@@ -233,8 +235,8 @@
           },
           {
             "id": 11,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.691094+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.316752+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -243,7 +245,7 @@
                 "skus": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 2.11,
+              "duration_ms": 1.93,
               "method": "GET",
               "name": "demand.counterpart",
               "record_count": 1,
@@ -255,8 +257,8 @@
           },
           {
             "id": 12,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.691424+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.317135+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 1,
@@ -267,17 +269,17 @@
           },
           {
             "id": 13,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.695632+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.321159+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "reorder",
-                "mission_id": "mission-1a456e5ae59c5778",
+                "mission_id": "mission-bfad534558fc61d3",
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 3.91,
+              "duration_ms": 3.73,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -289,20 +291,20 @@
           },
           {
             "id": 14,
-            "mission_id": "mission-1a456e5ae59c5778",
-            "at": "2026-12-04T08:52:47.695908+00:00",
+            "mission_id": "mission-bfad534558fc61d3",
+            "at": "2026-12-15T10:22:52.321390+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-eae38259b2f9231e",
+              "proposal_id": "prop-ac435e6a545f46f1",
               "status": "pending"
             }
           }
         ],
         "proposals": [
           {
-            "id": "prop-eae38259b2f9231e",
-            "mission_id": "mission-1a456e5ae59c5778",
+            "id": "prop-ac435e6a545f46f1",
+            "mission_id": "mission-bfad534558fc61d3",
             "payload": {
               "allocations": [],
               "alternatives": [
@@ -325,11 +327,12 @@
                 "branches": [
                   "B"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 14,
                 "limit": 3,
                 "objective": "stockout",
-                "sku": "PG-002"
+                "sku": "PG-002",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "B",
@@ -405,6 +408,24 @@
                   "regulated": false
                 }
               },
+              "impact": {
+                "after": {
+                  "at_risk": 2,
+                  "cover": 2,
+                  "gap": 16,
+                  "loss": 0.0
+                },
+                "before": {
+                  "at_risk": 2,
+                  "cover": 2,
+                  "gap": 38,
+                  "loss": 0.0
+                },
+                "branches": 2,
+                "cost": 38.0,
+                "lead": 7,
+                "unit_cost": 1.0
+              },
               "inventory_revision": "1",
               "kind": "reorder",
               "priority": 98,
@@ -414,11 +435,12 @@
               "source": null
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.694339+00:00",
+            "created": "2026-12-15T10:22:52.319768+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           }
         ]
       }
@@ -426,28 +448,29 @@
     {
       "case": "long-horizon",
       "goal": "Prevent stockouts in Branch B PG-002 over 45 days.",
-      "elapsed_seconds": 0.071,
+      "elapsed_seconds": 0.063,
       "mission": {
-        "id": "mission-5872a86503d6df43",
+        "id": "mission-1323cd8976cdfe05",
         "goal": "Prevent stockouts in Branch B PG-002 over 45 days.",
         "status": "awaiting_approval",
-        "created": "2026-12-04T08:52:47.728374+00:00",
+        "created": "2026-12-15T10:22:52.353433+00:00",
         "error": null,
         "config": {
           "branches": [
             "B"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 45,
           "limit": 3,
           "objective": "stockout",
-          "sku": "PG-002"
+          "sku": "PG-002",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 15,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.729035+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.353987+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -466,8 +489,8 @@
           },
           {
             "id": 16,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.742657+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.366385+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -475,7 +498,7 @@
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 8.19,
+              "duration_ms": 8.04,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 2,
@@ -487,8 +510,8 @@
           },
           {
             "id": 17,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.751208+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.372658+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -497,7 +520,7 @@
                 "skus": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 8.16,
+              "duration_ms": 6.0,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -509,8 +532,8 @@
           },
           {
             "id": 18,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.751664+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.373049+00:00",
             "kind": "replan",
             "payload": {
               "add": [
@@ -523,15 +546,15 @@
           },
           {
             "id": 19,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.755895+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.375199+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 3.71,
+              "duration_ms": 1.92,
               "method": "GET",
               "name": "inventory.counterpart",
               "record_count": 4,
@@ -543,8 +566,8 @@
           },
           {
             "id": 20,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.758604+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.377263+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -553,7 +576,7 @@
                 "skus": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 2.43,
+              "duration_ms": 1.75,
               "method": "GET",
               "name": "demand.counterpart",
               "record_count": 1,
@@ -565,8 +588,8 @@
           },
           {
             "id": 21,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.758999+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.377622+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 1,
@@ -577,17 +600,17 @@
           },
           {
             "id": 22,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.762332+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.380262+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "reorder",
-                "mission_id": "mission-5872a86503d6df43",
+                "mission_id": "mission-1323cd8976cdfe05",
                 "sku": "PG-002"
               },
               "attempt": 1,
-              "duration_ms": 2.74,
+              "duration_ms": 2.3,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -599,20 +622,20 @@
           },
           {
             "id": 23,
-            "mission_id": "mission-5872a86503d6df43",
-            "at": "2026-12-04T08:52:47.762547+00:00",
+            "mission_id": "mission-1323cd8976cdfe05",
+            "at": "2026-12-15T10:22:52.380520+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-d86bcd6beb8d23fb",
+              "proposal_id": "prop-103685daa2ea9f6e",
               "status": "pending"
             }
           }
         ],
         "proposals": [
           {
-            "id": "prop-d86bcd6beb8d23fb",
-            "mission_id": "mission-5872a86503d6df43",
+            "id": "prop-103685daa2ea9f6e",
+            "mission_id": "mission-1323cd8976cdfe05",
             "payload": {
               "allocations": [],
               "alternatives": [
@@ -635,11 +658,12 @@
                 "branches": [
                   "B"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 45,
                 "limit": 3,
                 "objective": "stockout",
-                "sku": "PG-002"
+                "sku": "PG-002",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "B",
@@ -715,6 +739,24 @@
                   "regulated": false
                 }
               },
+              "impact": {
+                "after": {
+                  "at_risk": 2,
+                  "cover": 2,
+                  "gap": 16,
+                  "loss": 0.0
+                },
+                "before": {
+                  "at_risk": 2,
+                  "cover": 2,
+                  "gap": 137,
+                  "loss": 0.0
+                },
+                "branches": 2,
+                "cost": 137.0,
+                "lead": 7,
+                "unit_cost": 1.0
+              },
               "inventory_revision": "1",
               "kind": "reorder",
               "priority": 98,
@@ -724,11 +766,12 @@
               "source": null
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.760832+00:00",
+            "created": "2026-12-15T10:22:52.379211+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           }
         ]
       }
@@ -738,26 +781,27 @@
       "goal": "Prevent stockouts in Branch B PG-157 over 23 days.",
       "elapsed_seconds": 0.063,
       "mission": {
-        "id": "mission-deb11bb63db94695",
+        "id": "mission-3e72e9f4cb002151",
         "goal": "Prevent stockouts in Branch B PG-157 over 23 days.",
         "status": "complete_no_action",
-        "created": "2026-12-04T08:52:47.799533+00:00",
+        "created": "2026-12-15T10:22:52.416479+00:00",
         "error": null,
         "config": {
           "branches": [
             "B"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 23,
           "limit": 3,
           "objective": "stockout",
-          "sku": "PG-157"
+          "sku": "PG-157",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 24,
-            "mission_id": "mission-deb11bb63db94695",
-            "at": "2026-12-04T08:52:47.800115+00:00",
+            "mission_id": "mission-3e72e9f4cb002151",
+            "at": "2026-12-15T10:22:52.417019+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -776,8 +820,8 @@
           },
           {
             "id": 25,
-            "mission_id": "mission-deb11bb63db94695",
-            "at": "2026-12-04T08:52:47.813213+00:00",
+            "mission_id": "mission-3e72e9f4cb002151",
+            "at": "2026-12-15T10:22:52.430573+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -785,7 +829,7 @@
                 "sku": "PG-157"
               },
               "attempt": 1,
-              "duration_ms": 8.24,
+              "duration_ms": 8.54,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 2,
@@ -797,8 +841,8 @@
           },
           {
             "id": 26,
-            "mission_id": "mission-deb11bb63db94695",
-            "at": "2026-12-04T08:52:47.819820+00:00",
+            "mission_id": "mission-3e72e9f4cb002151",
+            "at": "2026-12-15T10:22:52.437635+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -807,7 +851,7 @@
                 "skus": "PG-157"
               },
               "attempt": 1,
-              "duration_ms": 6.28,
+              "duration_ms": 6.71,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -819,8 +863,8 @@
           },
           {
             "id": 27,
-            "mission_id": "mission-deb11bb63db94695",
-            "at": "2026-12-04T08:52:47.820170+00:00",
+            "mission_id": "mission-3e72e9f4cb002151",
+            "at": "2026-12-15T10:22:52.438020+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 0,
@@ -831,8 +875,8 @@
           },
           {
             "id": 28,
-            "mission_id": "mission-deb11bb63db94695",
-            "at": "2026-12-04T08:52:47.820568+00:00",
+            "mission_id": "mission-3e72e9f4cb002151",
+            "at": "2026-12-15T10:22:52.438415+00:00",
             "kind": "result",
             "payload": {
               "message": "No actionable risk found for this objective and horizon. No order created."
@@ -845,28 +889,29 @@
     {
       "case": "expiry",
       "goal": "Identify expiry waste in Branch A PG-003 over 30 days.",
-      "elapsed_seconds": 0.059,
+      "elapsed_seconds": 0.062,
       "mission": {
-        "id": "mission-f033a63951059304",
+        "id": "mission-a7462fac446b024d",
         "goal": "Identify expiry waste in Branch A PG-003 over 30 days.",
         "status": "awaiting_approval",
-        "created": "2026-12-04T08:52:47.861834+00:00",
+        "created": "2026-12-15T10:22:52.478849+00:00",
         "error": null,
         "config": {
           "branches": [
             "A"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 30,
           "limit": 3,
           "objective": "expiry",
-          "sku": "PG-003"
+          "sku": "PG-003",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 29,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.863043+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.479304+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -885,8 +930,8 @@
           },
           {
             "id": 30,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.874198+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.490455+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -894,7 +939,7 @@
                 "sku": "PG-003"
               },
               "attempt": 1,
-              "duration_ms": 7.1,
+              "duration_ms": 7.18,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 2,
@@ -906,8 +951,8 @@
           },
           {
             "id": 31,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.880578+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.496011+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -916,7 +961,7 @@
                 "skus": "PG-003"
               },
               "attempt": 1,
-              "duration_ms": 6.13,
+              "duration_ms": 5.31,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -928,8 +973,8 @@
           },
           {
             "id": 32,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.880995+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.496420+00:00",
             "kind": "replan",
             "payload": {
               "add": [
@@ -942,15 +987,15 @@
           },
           {
             "id": 33,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.883579+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.498367+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "sku": "PG-003"
               },
               "attempt": 1,
-              "duration_ms": 2.38,
+              "duration_ms": 1.72,
               "method": "GET",
               "name": "inventory.counterpart",
               "record_count": 4,
@@ -962,8 +1007,8 @@
           },
           {
             "id": 34,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.885897+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.500517+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -972,7 +1017,7 @@
                 "skus": "PG-003"
               },
               "attempt": 1,
-              "duration_ms": 2.1,
+              "duration_ms": 1.91,
               "method": "GET",
               "name": "demand.counterpart",
               "record_count": 1,
@@ -984,8 +1029,8 @@
           },
           {
             "id": 35,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.886404+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.501071+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 1,
@@ -996,17 +1041,17 @@
           },
           {
             "id": 36,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.889049+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.503358+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "alert",
-                "mission_id": "mission-f033a63951059304",
+                "mission_id": "mission-a7462fac446b024d",
                 "sku": "PG-003"
               },
               "attempt": 1,
-              "duration_ms": 2.44,
+              "duration_ms": 2.06,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -1018,20 +1063,20 @@
           },
           {
             "id": 37,
-            "mission_id": "mission-f033a63951059304",
-            "at": "2026-12-04T08:52:47.889239+00:00",
+            "mission_id": "mission-a7462fac446b024d",
+            "at": "2026-12-15T10:22:52.503569+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-1789d3f27c80df30",
+              "proposal_id": "prop-dc124149ee701cae",
               "status": "pending"
             }
           }
         ],
         "proposals": [
           {
-            "id": "prop-1789d3f27c80df30",
-            "mission_id": "mission-f033a63951059304",
+            "id": "prop-dc124149ee701cae",
+            "mission_id": "mission-a7462fac446b024d",
             "payload": {
               "allocations": [],
               "alternatives": [
@@ -1054,11 +1099,12 @@
                 "branches": [
                   "A"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 30,
                 "limit": 3,
                 "objective": "expiry",
-                "sku": "PG-003"
+                "sku": "PG-003",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "A",
@@ -1134,6 +1180,7 @@
                   "regulated": false
                 }
               },
+              "impact": null,
               "inventory_revision": "1",
               "kind": "alert",
               "priority": 110,
@@ -1143,11 +1190,12 @@
               "source": null
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.887916+00:00",
+            "created": "2026-12-15T10:22:52.502358+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           }
         ]
       }
@@ -1155,29 +1203,30 @@
     {
       "case": "transfer",
       "goal": "Protect both branches from stockouts and expiry for PG-001 over 30 days.",
-      "elapsed_seconds": 0.061,
+      "elapsed_seconds": 0.068,
       "mission": {
-        "id": "mission-3fc2c1bab2942808",
+        "id": "mission-40fc959964689928",
         "goal": "Protect both branches from stockouts and expiry for PG-001 over 30 days.",
         "status": "awaiting_approval",
-        "created": "2026-12-04T08:52:47.920805+00:00",
+        "created": "2026-12-15T10:22:52.541396+00:00",
         "error": null,
         "config": {
           "branches": [
             "A",
             "B"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 30,
           "limit": 3,
           "objective": "protect",
-          "sku": "PG-001"
+          "sku": "PG-001",
+          "unit_cost": 1.0
         },
         "trace": [
           {
             "id": 38,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.921306+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.541948+00:00",
             "kind": "plan",
             "payload": {
               "branches": [
@@ -1197,15 +1246,15 @@
           },
           {
             "id": 39,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.932472+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.554075+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "sku": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 6.58,
+              "duration_ms": 6.86,
               "method": "GET",
               "name": "inventory.snapshot",
               "record_count": 4,
@@ -1217,8 +1266,8 @@
           },
           {
             "id": 40,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.937930+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.562033+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -1227,7 +1276,7 @@
                 "skus": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 5.14,
+              "duration_ms": 7.68,
               "method": "GET",
               "name": "demand.forecast",
               "record_count": 1,
@@ -1239,8 +1288,8 @@
           },
           {
             "id": 41,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.940313+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.564553+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
@@ -1261,8 +1310,8 @@
           },
           {
             "id": 42,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.940833+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.565758+00:00",
             "kind": "assessment",
             "payload": {
               "candidate_count": 3,
@@ -1273,17 +1322,17 @@
           },
           {
             "id": 43,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.943312+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.572480+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "transfer",
-                "mission_id": "mission-3fc2c1bab2942808",
+                "mission_id": "mission-40fc959964689928",
                 "sku": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 2.27,
+              "duration_ms": 6.13,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -1295,28 +1344,28 @@
           },
           {
             "id": 44,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.943564+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.572856+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-a4422921d5c8994f",
+              "proposal_id": "prop-01274dff3d37d6f9",
               "status": "pending"
             }
           },
           {
             "id": 45,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.945877+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.576931+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "reorder",
-                "mission_id": "mission-3fc2c1bab2942808",
+                "mission_id": "mission-40fc959964689928",
                 "sku": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 2.01,
+              "duration_ms": 3.55,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -1328,28 +1377,28 @@
           },
           {
             "id": 46,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.946195+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.577246+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-04af0cc13ae0f3ba",
+              "proposal_id": "prop-404010832f7e5ed6",
               "status": "pending"
             }
           },
           {
             "id": 47,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.948396+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.580138+00:00",
             "kind": "tool",
             "payload": {
               "arguments": {
                 "kind": "alert",
-                "mission_id": "mission-3fc2c1bab2942808",
+                "mission_id": "mission-40fc959964689928",
                 "sku": "PG-001"
               },
               "attempt": 1,
-              "duration_ms": 2.0,
+              "duration_ms": 2.58,
               "method": "POST",
               "name": "inventory.propose",
               "record_count": 0,
@@ -1361,20 +1410,20 @@
           },
           {
             "id": 48,
-            "mission_id": "mission-3fc2c1bab2942808",
-            "at": "2026-12-04T08:52:47.948588+00:00",
+            "mission_id": "mission-40fc959964689928",
+            "at": "2026-12-15T10:22:52.580491+00:00",
             "kind": "approval_gate",
             "payload": {
               "message": "Agent has no reviewer credential. Human decision required.",
-              "proposal_id": "prop-758b264a42c78a02",
+              "proposal_id": "prop-258edc5a7f521b20",
               "status": "pending"
             }
           }
         ],
         "proposals": [
           {
-            "id": "prop-758b264a42c78a02",
-            "mission_id": "mission-3fc2c1bab2942808",
+            "id": "prop-258edc5a7f521b20",
+            "mission_id": "mission-40fc959964689928",
             "payload": {
               "allocations": [],
               "alternatives": [
@@ -1398,11 +1447,12 @@
                   "A",
                   "B"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 30,
                 "limit": 3,
                 "objective": "protect",
-                "sku": "PG-001"
+                "sku": "PG-001",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "A",
@@ -1478,6 +1528,7 @@
                   "regulated": false
                 }
               },
+              "impact": null,
               "inventory_revision": "1",
               "kind": "alert",
               "priority": 70,
@@ -1487,15 +1538,16 @@
               "source": null
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.947506+00:00",
+            "created": "2026-12-15T10:22:52.578848+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           },
           {
-            "id": "prop-04af0cc13ae0f3ba",
-            "mission_id": "mission-3fc2c1bab2942808",
+            "id": "prop-404010832f7e5ed6",
+            "mission_id": "mission-40fc959964689928",
             "payload": {
               "allocations": [],
               "alternatives": [
@@ -1519,11 +1571,12 @@
                   "A",
                   "B"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 30,
                 "limit": 3,
                 "objective": "protect",
-                "sku": "PG-001"
+                "sku": "PG-001",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "A",
@@ -1598,6 +1651,24 @@
                   "cold_chain": false,
                   "regulated": false
                 }
+              },
+              "impact": {
+                "after": {
+                  "at_risk": 1,
+                  "cover": 30,
+                  "gap": 0,
+                  "loss": 239.57
+                },
+                "before": {
+                  "at_risk": 2,
+                  "cover": 22,
+                  "gap": 8,
+                  "loss": 239.57
+                },
+                "branches": 2,
+                "cost": 8.0,
+                "lead": 6,
+                "unit_cost": 1.0
               },
               "inventory_revision": "1",
               "kind": "reorder",
@@ -1608,15 +1679,16 @@
               "source": null
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.944833+00:00",
+            "created": "2026-12-15T10:22:52.575408+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           },
           {
-            "id": "prop-a4422921d5c8994f",
-            "mission_id": "mission-3fc2c1bab2942808",
+            "id": "prop-01274dff3d37d6f9",
+            "mission_id": "mission-40fc959964689928",
             "payload": {
               "allocations": [
                 {
@@ -1649,11 +1721,12 @@
                   "A",
                   "B"
                 ],
-                "engine": "constraint-based goal planner v1",
+                "engine": "constraint-based goal planner v2",
                 "horizon": 30,
                 "limit": 3,
                 "objective": "protect",
-                "sku": "PG-001"
+                "sku": "PG-001",
+                "unit_cost": 1.0
               },
               "demand_revision": "1",
               "destination": "B",
@@ -1729,6 +1802,24 @@
                   "regulated": false
                 }
               },
+              "impact": {
+                "after": {
+                  "at_risk": 2,
+                  "cover": 1,
+                  "gap": 88,
+                  "loss": 79.57
+                },
+                "before": {
+                  "at_risk": 2,
+                  "cover": 1,
+                  "gap": 248,
+                  "loss": 239.57
+                },
+                "branches": 2,
+                "cost": 0,
+                "lead": 2,
+                "unit_cost": 1.0
+              },
               "inventory_revision": "1",
               "kind": "transfer",
               "priority": 119,
@@ -1738,11 +1829,12 @@
               "source": "A"
             },
             "status": "pending",
-            "created": "2026-12-04T08:52:47.942212+00:00",
+            "created": "2026-12-15T10:22:52.568073+00:00",
             "decision_at": null,
             "reviewer": null,
             "reason": null,
-            "order_id": null
+            "order_id": null,
+            "stale": false
           }
         ]
       }
@@ -1755,7 +1847,7 @@
       "14_days": 38,
       "45_days": 137
     },
-    "approved_order_id": "ord-a0d9d8a0b78d10b6",
+    "approved_order_id": "ord-cbe4627af7a640c6",
     "duplicate_approval_same_id": true,
     "rejection_http": 200,
     "invalid_branch_http": 422,
@@ -1765,8 +1857,8 @@
   },
   "orders": [
     {
-      "id": "ord-a0d9d8a0b78d10b6",
-      "proposal_id": "prop-a4422921d5c8994f",
+      "id": "ord-cbe4627af7a640c6",
+      "proposal_id": "prop-01274dff3d37d6f9",
       "payload": {
         "allocations": [
           {
@@ -1799,11 +1891,12 @@
             "A",
             "B"
           ],
-          "engine": "constraint-based goal planner v1",
+          "engine": "constraint-based goal planner v2",
           "horizon": 30,
           "limit": 3,
           "objective": "protect",
-          "sku": "PG-001"
+          "sku": "PG-001",
+          "unit_cost": 1.0
         },
         "demand_revision": "1",
         "destination": "B",
@@ -1879,6 +1972,24 @@
             "regulated": false
           }
         },
+        "impact": {
+          "after": {
+            "at_risk": 2,
+            "cover": 1,
+            "gap": 88,
+            "loss": 79.57
+          },
+          "before": {
+            "at_risk": 2,
+            "cover": 1,
+            "gap": 248,
+            "loss": 239.57
+          },
+          "branches": 2,
+          "cost": 0,
+          "lead": 2,
+          "unit_cost": 1.0
+        },
         "inventory_revision": "1",
         "kind": "transfer",
         "priority": 119,
@@ -1888,24 +1999,24 @@
         "source": "A"
       },
       "status": "approved_administrative",
-      "created": "2026-12-04T08:52:48.053572+00:00",
+      "created": "2026-12-15T10:22:52.676039+00:00",
       "reviewer": "demo-pharmacist"
     }
   ],
   "messages": [
     {
-      "id": "msg-5fc34e12c9f01502",
-      "order_id": "ord-a0d9d8a0b78d10b6",
-      "payload": "{\"destination\":\"B\",\"kind\":\"transfer\",\"order_id\":\"ord-a0d9d8a0b78d10b6\",\"qty\":160,\"sku\":\"PG-001\",\"synthetic\":true}",
-      "created": "2026-12-04T08:52:48.060780+00:00"
+      "id": "msg-cfc39b408df8451c",
+      "order_id": "ord-cbe4627af7a640c6",
+      "payload": "{\"destination\":\"B\",\"kind\":\"transfer\",\"order_id\":\"ord-cbe4627af7a640c6\",\"qty\":160,\"sku\":\"PG-001\",\"synthetic\":true}",
+      "created": "2026-12-15T10:22:52.684796+00:00"
     }
   ],
   "audit": [
     {
-      "id": "evt-051903c05ba331e4",
-      "at": "2026-12-04T08:52:48.146228+00:00",
+      "id": "evt-4398be9bfa740f45",
+      "at": "2026-12-15T10:22:52.786599+00:00",
       "kind": "human_rejected",
-      "subject": "prop-236fac17d13c7839",
+      "subject": "prop-eb26708ab7c842f7",
       "payload": {
         "order_id": null,
         "reason": "Integration test reviewer decision",
@@ -1913,103 +2024,103 @@
       }
     },
     {
-      "id": "evt-bef4c803c9aa52bb",
-      "at": "2026-12-04T08:52:48.103918+00:00",
+      "id": "evt-d8a110344e24d2c0",
+      "at": "2026-12-15T10:22:52.734487+00:00",
       "kind": "proposal_created",
-      "subject": "prop-236fac17d13c7839",
+      "subject": "prop-eb26708ab7c842f7",
       "payload": {
         "kind": "reorder",
-        "mission_id": "mission-434e300e18cccba2"
+        "mission_id": "mission-29744fa2d6ccca3a"
       }
     },
     {
-      "id": "evt-486a6da790dcbf07",
-      "at": "2026-12-04T08:52:48.061721+00:00",
+      "id": "evt-e02557b9405b273d",
+      "at": "2026-12-15T10:22:52.685800+00:00",
       "kind": "notification_attempt",
-      "subject": "ord-a0d9d8a0b78d10b6",
+      "subject": "ord-cbe4627af7a640c6",
       "payload": {
         "status": "delivered_local_inbox"
       }
     },
     {
-      "id": "evt-466810a661375a9c",
-      "at": "2026-12-04T08:52:48.053778+00:00",
+      "id": "evt-84166a6686994079",
+      "at": "2026-12-15T10:22:52.676206+00:00",
       "kind": "human_approved",
-      "subject": "prop-a4422921d5c8994f",
+      "subject": "prop-01274dff3d37d6f9",
       "payload": {
-        "order_id": "ord-a0d9d8a0b78d10b6",
+        "order_id": "ord-cbe4627af7a640c6",
         "reason": "Integration test reviewer decision",
         "reviewer": "demo-pharmacist"
       }
     },
     {
-      "id": "evt-c0dade428655ca85",
-      "at": "2026-12-04T08:52:48.053731+00:00",
+      "id": "evt-372456bdf9aa868e",
+      "at": "2026-12-15T10:22:52.676165+00:00",
       "kind": "order_committed",
-      "subject": "ord-a0d9d8a0b78d10b6",
+      "subject": "ord-cbe4627af7a640c6",
       "payload": {
         "physical_stock_changed": false,
-        "proposal_id": "prop-a4422921d5c8994f"
+        "proposal_id": "prop-01274dff3d37d6f9"
       }
     },
     {
-      "id": "evt-8ff1d4f939fbf3dc",
-      "at": "2026-12-04T08:52:47.947526+00:00",
+      "id": "evt-ac888cb3caad7cba",
+      "at": "2026-12-15T10:22:52.578873+00:00",
       "kind": "proposal_created",
-      "subject": "prop-758b264a42c78a02",
+      "subject": "prop-258edc5a7f521b20",
       "payload": {
         "kind": "alert",
-        "mission_id": "mission-3fc2c1bab2942808"
+        "mission_id": "mission-40fc959964689928"
       }
     },
     {
-      "id": "evt-9804e58e0facc337",
-      "at": "2026-12-04T08:52:47.944859+00:00",
+      "id": "evt-d90918abf190e2f8",
+      "at": "2026-12-15T10:22:52.575463+00:00",
       "kind": "proposal_created",
-      "subject": "prop-04af0cc13ae0f3ba",
+      "subject": "prop-404010832f7e5ed6",
       "payload": {
         "kind": "reorder",
-        "mission_id": "mission-3fc2c1bab2942808"
+        "mission_id": "mission-40fc959964689928"
       }
     },
     {
-      "id": "evt-9b47ea86cceb690a",
-      "at": "2026-12-04T08:52:47.942237+00:00",
+      "id": "evt-75978f105c4b8d3f",
+      "at": "2026-12-15T10:22:52.568122+00:00",
       "kind": "proposal_created",
-      "subject": "prop-a4422921d5c8994f",
+      "subject": "prop-01274dff3d37d6f9",
       "payload": {
         "kind": "transfer",
-        "mission_id": "mission-3fc2c1bab2942808"
+        "mission_id": "mission-40fc959964689928"
       }
     },
     {
-      "id": "evt-92f8633224d17f36",
-      "at": "2026-12-04T08:52:47.887962+00:00",
+      "id": "evt-b693c364f21dbed1",
+      "at": "2026-12-15T10:22:52.502395+00:00",
       "kind": "proposal_created",
-      "subject": "prop-1789d3f27c80df30",
+      "subject": "prop-dc124149ee701cae",
       "payload": {
         "kind": "alert",
-        "mission_id": "mission-f033a63951059304"
+        "mission_id": "mission-a7462fac446b024d"
       }
     },
     {
-      "id": "evt-bff0acb01a595e7e",
-      "at": "2026-12-04T08:52:47.760861+00:00",
+      "id": "evt-e34e96c98501b702",
+      "at": "2026-12-15T10:22:52.379246+00:00",
       "kind": "proposal_created",
-      "subject": "prop-d86bcd6beb8d23fb",
+      "subject": "prop-103685daa2ea9f6e",
       "payload": {
         "kind": "reorder",
-        "mission_id": "mission-5872a86503d6df43"
+        "mission_id": "mission-1323cd8976cdfe05"
       }
     },
     {
-      "id": "evt-c4288c461b488a61",
-      "at": "2026-12-04T08:52:47.694384+00:00",
+      "id": "evt-29282d9f509bafdb",
+      "at": "2026-12-15T10:22:52.319855+00:00",
       "kind": "proposal_created",
-      "subject": "prop-eae38259b2f9231e",
+      "subject": "prop-ac435e6a545f46f1",
       "payload": {
         "kind": "reorder",
-        "mission_id": "mission-1a456e5ae59c5778"
+        "mission_id": "mission-bfad534558fc61d3"
       }
     }
   ],

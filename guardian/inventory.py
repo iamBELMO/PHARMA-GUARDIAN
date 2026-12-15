@@ -22,8 +22,9 @@ from .common import (
     NOTIFY,
 )
 from .policy import analyze
+from .scenarios import Scenario, overlay
 
-app = FastAPI(title="PHARMA GUARDIAN Inventory / Approval Service", version="1.0.0")
+app = FastAPI(title="PHARMA GUARDIAN Inventory / Approval Service", version="2.0.0")
 
 
 def snapshot(c, branch=None, sku=None):
@@ -43,13 +44,18 @@ def snapshot(c, branch=None, sku=None):
     orders = rows(c, "SELECT * FROM orders")
     for o in orders:
         o["payload"] = json.loads(o["payload"])
-    return {
-        "meta": metadata(c),
-        "medicines": meds,
-        "branches": rows(c, "SELECT * FROM branches"),
-        "batches": rows(c, query, params),
-        "orders": orders,
-    }
+    result = overlay(
+        {
+            "meta": metadata(c),
+            "medicines": meds,
+            "branches": rows(c, "SELECT * FROM branches"),
+            "batches": rows(c, query, params),
+            "orders": orders,
+        }
+    )
+    if (result["scenario"] or {}).get("kind") == "outage":
+        raise HTTPException(503, "Scenario lab: inventory reads suspended. Restore baseline.")
+    return result
 
 
 @app.get("/health")
@@ -65,7 +71,7 @@ def health():
 @app.get("/auth/reviewer", dependencies=[Depends(reviewer_auth)])
 def verify_reviewer():
     """Check the supplied credential without reading secrets or changing any record."""
-    return {"authenticated": True, "reviewer": "demo-pharmacist", "version": "1.0.1"}
+    return {"authenticated": True, "reviewer": "demo-pharmacist", "version": "2.0.0"}
 
 
 @app.get("/snapshot")
@@ -119,8 +125,10 @@ def list_proposals(mission_id: str | None = None):
             + " ORDER BY created DESC",
             (mission_id,) if mission_id else (),
         )
+        revision = metadata(c)["revision"]
         for r in result:
             r["payload"] = json.loads(r["payload"])
+            r["stale"] = r["status"] == "pending" and r["payload"]["inventory_revision"] != revision
         return result
 
 
@@ -296,7 +304,10 @@ def retry_notifications():
 @app.get("/orders")
 def orders():
     with db("inventory") as c:
-        return snapshot(c)["orders"]
+        result = rows(c, "SELECT * FROM orders ORDER BY created DESC")
+        for row in result:
+            row["payload"] = json.loads(row["payload"])
+        return result
 
 
 @app.get("/audit")
@@ -343,3 +354,19 @@ def edit_batch(batch_id: str, body: BatchEdit):
             {"before": dict(previous), "after": body.model_dump()},
         )
     return {"updated": batch_id, "synthetic": True}
+
+
+@app.put("/scenario", dependencies=[Depends(reviewer_auth)])
+@evidence_write_lock
+def set_scenario(body: Scenario):
+    scenario = None if body.kind == "baseline" else body.model_dump()
+    with db("inventory", write=True) as c:
+        c.execute(
+            "INSERT OR REPLACE INTO meta(key,value) VALUES('scenario',?)", (canonical(scenario),)
+        )
+        c.execute("UPDATE meta SET value=CAST(value AS INTEGER)+1 WHERE key='revision'")
+        revision = metadata(c)["revision"]
+        event(
+            c, "scenario_changed", revision, {"scenario": scenario, "reviewer": "demo-pharmacist"}
+        )
+        return {"scenario": scenario, "revision": revision}

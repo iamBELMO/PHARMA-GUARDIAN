@@ -4,7 +4,7 @@ from fastapi import FastAPI, Depends, Header
 from pydantic import BaseModel, Field, ConfigDict
 from .common import db, rows, now, uid, canonical, auth
 
-app = FastAPI(title="PHARMA GUARDIAN Local Notification Inbox", version="1.0.0")
+app = FastAPI(title="PHARMA GUARDIAN Local Notification Inbox", version="2.0.0")
 
 
 def notification_auth(authorization: str | None = Header(None)):

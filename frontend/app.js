@@ -50,6 +50,7 @@ async function health() {
     services.filter((s) => s.status !== "unavailable").length + " / 3";
   $("as-of").textContent =
     "Simulation date: " + (h.services.inventory.as_of || "unavailable");
+  showStress(JSON.parse(h.services.inventory.scenario || "null"));
   if (h.services.inventory.as_of)
     $("edit-expiry").value = h.services.inventory.as_of;
 }
@@ -73,7 +74,7 @@ function renderProposals(proposals) {
         .map((item) => {
           const p = item.payload,
             r = p.evidence.risk || {};
-          return `<article class="proposal ${esc(p.kind)}"><div class="panel-heading"><h3>${esc(p.kind.toUpperCase())} · ${esc(p.sku)} ${p.source ? esc(p.source) + " → " : ""}${esc(p.destination)}</h3><span class="pill">${esc(item.status)}</span></div><p class="rationale">${esc(p.reason)}</p><div class="evidence-grid">${metric("PROPOSED UNITS", p.qty)}${metric("AVAILABLE", r.available)}${metric("DAILY DEMAND", r.daily_rate?.toFixed(2))}${metric("HORIZON", p.config.horizon + " days")}${metric("PROJECTED SHORTFALL", r.shortfall_units)}</div><details><summary>Compare candidates & inspect evidence</summary><pre>${esc(JSON.stringify({ alternatives: p.alternatives, evidence: p.evidence, allocations: p.allocations, inventory_revision: p.inventory_revision, demand_revision: p.demand_revision }, null, 2))}</pre></details><p class="muted">${esc(item.id)} · Synthetic baseline; not a guarantee of supply. ${p.kind === "transfer" ? "Reserves batches only; no physical stock deduction." : ""}</p>${item.status === "pending" ? `<div class="actions"><button class="primary" data-review="approve" data-id="${esc(item.id)}">${p.kind === "alert" ? "Acknowledge alert" : "Approve administrative order"}</button><button class="danger" data-review="reject" data-id="${esc(item.id)}">Reject</button></div>` : `<p><b>${esc(item.reviewer)}:</b> ${esc(item.reason)} ${item.order_id ? "<br>Order: <code>" + esc(item.order_id) + "</code>" : ""}</p>`}</article>`;
+          return `<article class="proposal ${esc(p.kind)}"><div class="panel-heading"><h3>${esc(p.kind.toUpperCase())} · ${esc(p.sku)} ${p.source ? esc(p.source) + " → " : ""}${esc(p.destination)}</h3><span class="pill">${esc(item.stale ? "Stale · replan" : item.status)}</span></div><p class="rationale">${esc(p.reason)}</p><div class="evidence-grid">${metric("PROPOSED UNITS", p.qty)}${metric("AVAILABLE", r.available)}${metric("DAILY DEMAND", r.daily_rate?.toFixed(2))}${metric("HORIZON", p.config.horizon + " days")}${metric("PROJECTED SHORTFALL", r.shortfall_units)}</div>${impactView(p)}<details><summary>Compare candidates & inspect evidence</summary><pre>${esc(JSON.stringify({ alternatives: p.alternatives, evidence: p.evidence, allocations: p.allocations, inventory_revision: p.inventory_revision, demand_revision: p.demand_revision }, null, 2))}</pre></details><p class="muted">${esc(item.id)} · Synthetic baseline; not a guarantee of supply. ${p.kind === "transfer" ? "Reserves batches only; no physical stock deduction." : ""}</p>${item.status === "pending" ? `<div class="actions"><button class="primary" data-review="approve" ${item.stale ? "disabled" : ""} data-id="${esc(item.id)}">${p.kind === "alert" ? "Acknowledge alert" : "Approve administrative order"}</button><button class="danger" data-review="reject" data-id="${esc(item.id)}">Reject</button></div>` : `<p><b>${esc(item.reviewer)}:</b> ${esc(item.reason)} ${item.order_id ? "<br>Order: <code>" + esc(item.order_id) + "</code>" : ""}</p>`}</article>`;
         })
         .join("")
     : '<div class="panel empty">No proposal for this mission. Inspect the trace for the result or blocking reason.</div>';
@@ -82,6 +83,8 @@ async function loadMission(id) {
   currentMission = id;
   clearTimeout(pollTimer);
   const m = await api("/missions/" + id);
+  if (id !== currentMission) return;
+  drawAgent(m);
   $("mission-title").textContent = id;
   $("mission-state").textContent = m.status.toUpperCase();
   $("config-summary").textContent =
@@ -95,7 +98,7 @@ async function loadMission(id) {
   renderProposals(m.proposals);
   if (m.error) message(m.error, true);
   if (["queued", "investigating"].includes(m.status))
-    pollTimer = setTimeout(() => safe(loadMission)(id), 600);
+    pollTimer = setTimeout(() => safe(loadMission)(id), 200);
   else {
     $("run").disabled = false;
     await recent();
@@ -105,7 +108,10 @@ $("mission-form").addEventListener(
   "submit",
   safe(async (e) => {
     e.preventDefault();
-    const body = { goal: $("goal").value };
+    const body = {
+      goal: $("goal").value,
+      unit_cost: Number($("unit-cost").value),
+    };
     if ($("horizon").value) body.horizon = Number($("horizon").value);
     if ($("branch").value) body.branch = $("branch").value;
     if ($("sku").value.trim()) body.sku = $("sku").value.trim().toUpperCase();
@@ -138,6 +144,7 @@ document.addEventListener(
   safe(async (e) => {
     const ex = e.target.closest("[data-example]");
     if (ex) {
+      $("suggestion").textContent = "";
       $("goal").value = examples[ex.dataset.example];
       for (const id of ["horizon", "branch", "sku", "objective"])
         $(id).value = "";
@@ -162,7 +169,10 @@ document.addEventListener(
       $("decision-dialog").showModal();
     }
     const nav = e.target.closest("[data-view]");
-    if (nav) await showView(nav.dataset.view);
+    if (nav) {
+      await showView(nav.dataset.view);
+      window.scrollTo(0, 0);
+    }
   }),
 );
 $("unlock").onclick = () => {
@@ -178,11 +188,13 @@ $("key-form").addEventListener("submit", async (e) => {
   const errorBox = $("key-error");
   const button = $("verify-key");
   reviewerKey = "";
-  $("reviewer-state").textContent = "Reviewer locked. Verify the local key before making a decision.";
+  $("reviewer-state").textContent =
+    "Reviewer locked. Verify the local key before making a decision.";
   $("unlock").textContent = "Unlock reviewer";
   errorBox.textContent = "";
   if (!/^[A-Za-z0-9_-]{32,128}$/.test(candidate)) {
-    errorBox.textContent = "Paste the complete generated key from the terminal (usually 43 characters). Do not select a saved browser password.";
+    errorBox.textContent =
+      "Paste the complete generated key from the terminal (usually 43 characters). Do not select a saved browser password.";
     return;
   }
   button.disabled = true;
@@ -191,17 +203,20 @@ $("key-form").addEventListener("submit", async (e) => {
     const result = await api("/auth/reviewer", {
       headers: { Authorization: "Bearer " + candidate },
     });
-    if (result.authenticated !== true) throw new Error("Reviewer verification failed.");
+    if (result.authenticated !== true)
+      throw new Error("Reviewer verification failed.");
     reviewerKey = candidate;
     $("reviewer-key").value = "";
-    $("reviewer-state").textContent = "Reviewer verified by the server: demo-pharmacist. Each order still needs your explicit decision.";
+    $("reviewer-state").textContent =
+      "Reviewer verified by the server: demo-pharmacist. Each order still needs your explicit decision.";
     $("unlock").textContent = "Change reviewer key";
     $("key-dialog").close();
-    message("Reviewer verified. Now review the TRANSFER proposal and explicitly approve or reject it.");
+    message("Reviewer verified. Each decision requires explicit confirmation.");
   } catch (error) {
-    errorBox.textContent = error.message === "reviewer credential required"
-      ? "This key does not match the running server. Copy the current key from guardian.reviewer_key. If it still fails, run guardian.auth_check; do not reset your data."
-      : "Could not verify the key: " + error.message;
+    errorBox.textContent =
+      error.message === "reviewer credential required"
+        ? "This key does not match the running server. Copy the current key from guardian.reviewer_key. If it still fails, run guardian.auth_check; do not reset your data."
+        : "Could not verify the key: " + error.message;
   } finally {
     button.disabled = false;
     button.textContent = "Unlock";
@@ -209,7 +224,8 @@ $("key-form").addEventListener("submit", async (e) => {
 });
 $("reviewer-key").addEventListener("input", () => {
   $("key-error").textContent = "";
-  $("key-count").textContent = $("reviewer-key").value.trim().length + " characters pasted";
+  $("key-count").textContent =
+    $("reviewer-key").value.trim().length + " characters pasted";
 });
 $("cancel-review").onclick = () => $("decision-dialog").close();
 $("decision-form").addEventListener(
@@ -253,6 +269,7 @@ async function showView(view) {
   $("page-title").textContent = document.querySelector(
     `[data-view="${view}"]`,
   ).textContent;
+  if (view === "lab") prepareLab();
   if (view === "inventory") await loadInventory();
   if (view === "orders") await loadOrders();
   if (view === "audit") await loadAudit();
@@ -319,7 +336,7 @@ $("edit-form").addEventListener(
         expiry: $("edit-expiry").value,
       }),
     });
-    message("Synthetic batch updated. Rerun affected missions before review.");
+    await refreshEvidence("Synthetic batch updated.");
   }),
 );
 $("import-csv").onclick = safe(async () => {
@@ -332,7 +349,7 @@ $("import-csv").onclick = safe(async () => {
     body: await file.text(),
   });
   $("import-result").textContent = JSON.stringify(result, null, 2);
-  message("Demand import committed. Rerun affected missions.");
+  await refreshEvidence("Demand import committed.");
 });
 safe(async () => {
   await health();

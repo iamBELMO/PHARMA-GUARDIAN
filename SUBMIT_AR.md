@@ -1,15 +1,15 @@
 # خطوات تسليم PHARMA GUARDIAN — فريق BELMO
 
-هذه حزمة النسخة 1.0.1 المدموجة مع إصلاح مفتاح الصيدلي. الملفات جاهزة للمراجعة؛ التسليم الرسمي والفيديو البشري ورابط المستودع لم تُنجز تلقائيًا.
+هذه حزمة النسخة 2.0.0 مع واجهة الوكيل وإعادة التخطيط. الملفات جاهزة للمراجعة؛ يبقى تسجيل الفيديو البشري والتحقق من الرابط والتسليم الرسمي.
 
 ## افتح النسخة الجديدة دون لمس النسخة السابقة
 
 أوقف تشغيل النسخة القديمة بـ Ctrl+C أولًا حتى تكون المنافذ متاحة. ثم، بعد تنزيل الملف إلى Downloads:
 
 ```bash
-mkdir -p ~/Projects/pharma-guardian-submission-1.0.1
-unzip -n ~/Downloads/PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.zip -d ~/Projects/pharma-guardian-submission-1.0.1
-cd ~/Projects/pharma-guardian-submission-1.0.1/pharma-guardian
+mkdir -p ~/Projects/guardian-v2
+unzip -n ~/Downloads/PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.zip -d ~/Projects/guardian-v2
+cd ~/Projects/guardian-v2/pharma-guardian
 chmod +x scripts/*.sh
 ./scripts/setup.sh
 code .
@@ -19,7 +19,7 @@ code .
 افتح http://127.0.0.1:8000. هذه نسخة مستقلة ببيانات ومفتاح جديدين؛ طلبات النسخة السابقة تظل في مجلدها القديم. في طرفية ثانية:
 
 ```bash
-cd ~/Projects/pharma-guardian-submission-1.0.1/pharma-guardian
+cd ~/Projects/guardian-v2/pharma-guardian
 ./.venv/bin/python -m guardian.auth_check
 ./.venv/bin/python -m guardian.reviewer_key
 ```
@@ -30,7 +30,7 @@ cd ~/Projects/pharma-guardian-submission-1.0.1/pharma-guardian
 
 | متطلب اللجنة | الملف أو الإجراء |
 |---|---|
-| النموذج المحلي العامل | PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.zip |
+| النموذج المحلي العامل | PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.zip |
 | الكود | مستودع GitHub كامل تتيح قراءته للجنة؛ الكود موجود داخل الحزمة |
 | تعليمات التشغيل | README.md |
 | الوصف التقني، صفحتان كحد أقصى | docs/PHASE2_TECHNICAL_SUMMARY.pdf |
@@ -39,18 +39,9 @@ cd ~/Projects/pharma-guardian-submission-1.0.1/pharma-guardian
 
 نصوص الحقول الإنجليزية جاهزة في docs/SUBMISSION_TEXT.md، ودليل الأدلة في docs/JUDGE_EVIDENCE.md. لا تكتب رابطًا افتراضيًا ولا تعتبر اللقطات الآلية فيديو الموافقة البشرية النهائي.
 
-## تحضير المستودع محليًا
+## رابط الكود
 
-نفّذ داخل مجلد النسخة الجديدة، بعد مراجعة الملفات:
-
-```bash
-git init
-git add README.md START_HERE_AR.md SUBMIT_AR.md VIDEO_SCRIPT_AR.md requirements.txt requirements-dev.txt requirements.lock.txt pyproject.toml .gitignore .env.example guardian frontend scripts tests docs data evidence MANIFEST.sha256
-git status --short
-git commit -m "Prepare PHARMA GUARDIAN 1.0.1 Phase 2 submission"
-```
-
-هذه الأوامر لا تنشر شيئًا. أنشئ المستودع بحسابك واختر الصلاحيات، ثم اربطه وارفعه. لا ترفع runtime أو ملفات المفاتيح. افحص الرابط بحساب آخر؛ إذا كان خاصًا، أعطِ اللجنة صلاحية الاطلاع المطلوبة.
+https://github.com/iamBELMO/PHARMA-GUARDIAN/tree/agent-v2
 
 ## قبل الضغط على التسليم
 

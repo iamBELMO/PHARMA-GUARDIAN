@@ -17,7 +17,7 @@ title=ParagraphStyle('title',parent=heading,fontSize=25,leading=29,spaceAfter=14
 story=[]
 def add(t,style=body):story.append(Paragraph(t,style))
 add('Data source declaration',title)
-add('PHARMA GUARDIAN | BELMO | Pharmacy &amp; Medicine<br/>RoboCraft 2.0.0 Phase 2 | Release 1.0.1 | 4 December 2026')
+add('PHARMA GUARDIAN | BELMO | Pharmacy &amp; Medicine<br/>RoboCraft 2.0.0 Phase 2 | Release 2.0.0 | 15 December 2026')
 add('01 / Fully synthetic operational data',heading)
 add('All medicine labels, branches, batches and daily demand observations are generated for this prototype. No real patients, customers, staff records, prescriptions, pharmacy inventories or identifiable health information are used. The fictional reviewer alias is demo-pharmacist. No private third-party dataset is included.')
 data=[['Dataset','Scale'],['Branches / catalog','2 branches / 200 SKUs'],['Inventory','800 synthetic batches'],['Demand history','72,000 rows: 200 SKUs x 2 branches x 180 days'],['Operational evidence','Runtime proposals, decisions, orders, audit and inbox records']]

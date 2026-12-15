@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PHARMA GUARDIAN · BELMO</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/workspace.js" defer></script>
     <script src="/static/app.js" defer></script>
   </head>
   <body>
@@ -12,7 +13,7 @@
       <a class="brand" href="/"
         >PG<span>PHARMA<br />GUARDIAN</span></a
       >
-      <div class="workspace">BELMO / OPERATIONS LAB</div>
+      <div class="workspace">BELMO / AGENT 2.0</div>
       <nav>
         <button class="nav active" data-view="mission">Mission control</button
         ><button class="nav" data-view="inventory">Inventory explorer</button
@@ -38,6 +39,7 @@
         Administrative inventory support. Every order requires pharmacist
         approval. No dispensing, prescribing, or physical stock movement.
       </div>
+      <div id="active-stress" hidden></div>
       <div id="status" role="status" aria-live="polite"></div>
       <section class="metrics" id="metrics">
         <article>
@@ -102,11 +104,24 @@ Protect both branches from stockouts and expiry risks over the next 30 days.</te
                   </select></label
                 >
               </div>
+              <label
+                >Illustrative purchase price per unit (JOD)<input
+                  id="unit-cost"
+                  type="number"
+                  min="0"
+                  max="10000"
+                  step="0.01"
+                  value="1"
+                  required
+              /></label>
               <div class="actions">
                 <button class="primary" id="run" type="submit">
                   Investigate & prepare review →</button
-                ><span class="muted">No order is executed here.</span>
+                ><button type="button" id="interpret">
+                  Suggest filters · Ollama
+                </button>
               </div>
+              <div id="suggestion" class="muted"></div>
             </form>
             <div class="examples">
               <button data-example="canonical">Stock imbalance / PG-001</button
@@ -114,31 +129,25 @@ Protect both branches from stockouts and expiry risks over the next 30 days.</te
               ><button data-example="expiry">Expiry review / PG-003</button>
             </div>
           </section>
-          <section class="panel compact">
-            <div class="section-label">SERVICE BOUNDARIES</div>
-            <h2>Evidence, then action.</h2>
-            <ol class="flow">
-              <li>
-                <b>Inventory API</b
-                ><span>Live batches, expiries, reservations</span>
-              </li>
-              <li>
-                <b>Demand / CSV API</b
-                ><span>28-day baseline, completeness checks</span>
-              </li>
-              <li>
-                <b>Pharmacist checkpoint</b
-                ><span>Separate credential, explicit decision</span>
-              </li>
-              <li>
-                <b>Order + notification API</b
-                ><span>Persistent order and local test inbox</span>
-              </li>
-            </ol>
-            <small class="muted"
-              >Constraint-based planner · CPU only · no LLM or paid key
-              required.</small
-            >
+          <section class="panel console">
+            <div class="panel-heading">
+              <small>AGENT WORKSPACE</small><span id="signal">STANDBY</span>
+            </div>
+            <h2 id="headline">Ready to investigate</h2>
+            <p id="brief">
+              Choose a goal to see the tools, evidence and decisions the planner
+              uses.
+            </p>
+            <div id="counts"></div>
+            <div id="timeline" aria-live="polite">
+              <p>01 &nbsp; Inspect available stock and expiry</p>
+              <p>02 &nbsp; Forecast demand and check constraints</p>
+              <p>03 &nbsp; Present proposals for human review</p>
+            </div>
+            <div class="actions">
+              <button id="rerun" disabled>Replan</button
+              ><button data-view="lab">Stress test ↗</button>
+            </div>
           </section>
         </div>
         <section class="panel run-panel">
@@ -150,11 +159,15 @@ Protect both branches from stockouts and expiry risks over the next 30 days.</te
             <span id="mission-state" class="pill">IDLE</span>
           </div>
           <div id="config-summary" class="muted"></div>
-          <div class="trace" id="trace">
-            <p class="empty">
-              Actual tool requests and plan changes appear here.
-            </p>
-          </div>
+          <div id="compare-plan"></div>
+          <details>
+            <summary>HTTP requests &amp; full decision trace</summary>
+            <div class="trace" id="trace">
+              <p class="empty">
+                Actual tool requests and plan changes appear here.
+              </p>
+            </div>
+          </details>
         </section>
         <section>
           <div class="panel-heading">
@@ -237,6 +250,63 @@ Protect both branches from stockouts and expiry risks over the next 30 days.</te
         <div id="audit"></div>
       </section>
       <section id="view-lab" class="view hidden">
+        <section class="panel">
+          <div class="section-label">
+            CONTROLLED STRESS TEST / SYNTHETIC ONLY
+          </div>
+          <h2>Change the evidence</h2>
+          <p>
+            One overlay at a time. Each change invalidates older drafts and
+            replans the selected mission. Restoring baseline preserves approved
+            orders and edits.
+          </p>
+          <p id="lab-goal"></p>
+          <form id="stress">
+            <div class="fields">
+              <label
+                >Scenario<select id="shock">
+                  <option value="discrepancy">
+                    Inventory discrepancy · no free units
+                  </option>
+                  <option value="surge">Demand surge</option>
+                  <option value="supplier">Supplier unavailable</option>
+                  <option value="expiry">Near expiry · within 3 days</option>
+                  <option value="outage">
+                    API failure · suspend all inventory reads
+                  </option>
+                  <option value="baseline">Restore baseline</option>
+                </select></label
+              >
+              <label
+                >Branch<select id="stress-branch">
+                  <option>A</option>
+                  <option>B</option>
+                </select></label
+              >
+              <label
+                >SKU<input
+                  id="stress-sku"
+                  value="PG-001"
+                  required
+                  pattern="PG-[0-9]{3}"
+              /></label>
+              <label
+                >Increase (%) · surge only<input
+                  id="percent"
+                  type="number"
+                  min="1"
+                  max="500"
+                  required
+                  value="75"
+              /></label>
+            </div>
+            <div class="actions">
+              <button class="primary" id="apply">Apply &amp; replan</button
+              ><button type="button" id="randomize">Randomize inputs</button
+              ><button type="button" id="restore">Restore baseline</button>
+            </div>
+          </form>
+        </section>
         <div class="grid">
           <section class="panel">
             <h2>Change a synthetic batch</h2>
@@ -303,9 +373,18 @@ Protect both branches from stockouts and expiry risks over the next 30 days.</te
             data-1p-ignore="true"
             required
         /></label>
-        <p id="key-count" class="muted">Paste the full terminal key; usually 43 characters.</p>
-        <p id="key-error" class="danger-text" role="alert" aria-live="polite"></p>
-        <p class="muted">The server checks the key before this window closes. Reload to lock.</p>
+        <p id="key-count" class="muted">
+          Paste the full terminal key; usually 43 characters.
+        </p>
+        <p
+          id="key-error"
+          class="danger-text"
+          role="alert"
+          aria-live="polite"
+        ></p>
+        <p class="muted">
+          The server checks the key before this window closes. Reload to lock.
+        </p>
         <div class="actions">
           <button id="verify-key" class="primary" value="unlock">Unlock</button
           ><button value="cancel" formnovalidate>Cancel</button>

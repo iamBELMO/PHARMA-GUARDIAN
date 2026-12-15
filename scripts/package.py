@@ -53,7 +53,7 @@ def main():
             for p in selected
         )
     )
-    archive = ROOT.parent / "PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.zip"
+    archive = ROOT.parent / "PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in [*selected, manifest]:
             z.write(p, "pharma-guardian/" + p.relative_to(ROOT).as_posix())
@@ -68,7 +68,7 @@ def main():
         "crc_check": "PASS",
         "known_credentials_excluded": True,
     }
-    (ROOT.parent / "PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.sha256").write_text(
+    (ROOT.parent / "PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.sha256").write_text(
         report["sha256"] + "  " + archive.name + "\n"
     )
     print(json.dumps(report, indent=2))

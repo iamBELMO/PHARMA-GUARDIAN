@@ -2,7 +2,7 @@
 
 **BELMO · RoboCraft 2.0.0 Phase 2 · Pharmacy & Medicine**
 
-**Release 1.0.1 — submission edition, December 4, 2026.** See `SUBMIT_AR.md` for the owner handoff and `docs/JUDGE_EVIDENCE.md` for the requirement-to-evidence map.
+**Release 2.0.0 — submission edition, December 15, 2026.** See `SUBMIT_AR.md` for the owner handoff and `docs/JUDGE_EVIDENCE.md` for the requirement-to-evidence map.
 
 A working, local, goal-driven pharmacy inventory prototype. It investigates synthetic stock and demand through independent HTTP services, compares administrative transfers/reorders/alerts, pauses for an explicit pharmacist decision, and persists approved orders and test notifications.
 
@@ -11,7 +11,7 @@ A working, local, goal-driven pharmacy inventory prototype. It investigates synt
 ## Run from this repository
 
 ```bash
-git clone https://github.com/iamBELMO/PHARMA-GUARDIAN.git
+git clone --branch agent-v2 https://github.com/iamBELMO/PHARMA-GUARDIAN.git
 cd PHARMA-GUARDIAN
 chmod +x scripts/*.sh
 ./scripts/setup.sh
@@ -30,8 +30,9 @@ Python 3.12, `venv`, `pip`, and four free loopback ports (8000–8003) are requi
 sudo apt update
 sudo apt install -y python3 python3-venv python3-pip unzip
 cd ~/Downloads
-unzip PHARMA_GUARDIAN_BELMO_PHASE2_1.0.1.zip
-cd pharma-guardian
+mkdir -p ~/Projects/guardian-v2
+unzip -n PHARMA_GUARDIAN_BELMO_PHASE2_2.0.0.zip -d ~/Projects/guardian-v2
+cd ~/Projects/guardian-v2/pharma-guardian
 chmod +x scripts/*.sh
 ./scripts/setup.sh
 code .
@@ -43,11 +44,27 @@ Open **http://127.0.0.1:8000**. Keep the terminal running; Ctrl+C stops all four
 In a second terminal, retrieve the generated local reviewer credential:
 
 ```bash
-cd ~/Downloads/pharma-guardian
+cd ~/Projects/guardian-v2/pharma-guardian
 ./.venv/bin/python -m guardian.reviewer_key
 ```
 
 Click **Unlock reviewer** in the application, paste this key into the password field, and click Unlock. Unlock verifies the key against the running server before reporting success. For a mismatch, run `./.venv/bin/python -m guardian.auth_check`. The credential stays in browser page memory; reload to lock. The fictional identity is `demo-pharmacist`. No credential is shipped in the package. **Do not show the key in a recording or commit `runtime/`.** The orchestrator subprocess receives only an agent credential, not the reviewer credential.
+
+## Show the agent in 90 seconds
+
+On fresh data, enter **Prevent stockouts in Branch B PG-001 over 30 days.** Click **Investigate & prepare review**. Inspect Agent Workspace. The planner adds Branch A calls after observing a shortage. Expand HTTP requests for the exact requests. Compare branches, alternatives and projected impact under the transfer card.
+
+Unlock privately. Before approval, use **Stress test → Inventory discrepancy → Branch A → PG-001 → Apply & replan**. The stock service now reports zero free donor units. Compare the earlier transfer with the new reorder. The old approval is invalid. Use **Scenario lab → Restore baseline**. Inspect the fresh proposal, then approve explicitly. Check Orders & inbox and Audit trail. Only the current mission in this browser is automatically replanned after a lab change. External edits are checked at approval. Replan manually after an external change.
+
+**Stress modes** include a 1–500% rise in forecast demand for one SKU and branch, supplier unavailability, a three-day expiry cap, no free inventory and a deliberate HTTP 503 on inventory snapshots. Randomize inputs previews a random non-outage case and retains a selected SKU. Click Apply to activate it. One reviewer-controlled overlay persists across restarts. Restore baseline clears it without undoing CSV edits, reservations or orders. The health indicator checks running processes, so an injected read failure may still show three live processes.
+
+**Impact** compares one proposal with no receipt. The daily simulator adds transfer batches on day two with their original expiry dates. Procurement arrives after the SKU lead time and is assumed usable for the remaining horizon. The planner never treats other drafts as received. Shortage and days to first shortage apply to the destination. Expiry and branch risk cover the assessed branches. Branch demand bars use rounded expectations. Purchase spend uses the editable illustrative JOD price and excludes transport. No field savings are claimed.
+
+[View a real Agent Workspace run](evidence/agent_workspace.jpg)
+
+## Optional language assistance
+
+The core workflow is fully functional without a language model. With Ollama installed and running locally, run `ollama pull qwen2.5:1.5b` once, then `./.venv/bin/python scripts/check_language.py`. **Suggest filters · Ollama** sends only the typed synthetic goal to the loopback chat API. Check the suggested fields before starting an investigation. The model has no access to approval or order tools. Its schema limits output to intent, SKU, branch and horizon. Explicit supported objectives take priority. Conflicts may require clarification. A failed connection, timeout or invalid response falls back to the bounded parser for supported goals. Use Scenario lab for explicit demand shocks. Do not enter personal information.
 
 ## Canonical complete case
 
@@ -75,11 +92,11 @@ Try:
 - `Inspect expiry waste in Branch A PG-003 over 45 days.`
 - `Protect Branch C over 30 days.` (must reject)
 
-In **Scenario lab**, a reviewer can change a synthetic batch quantity/expiry or import synthetic CSV. Rerun the mission: traces, quantities and safe candidates change. Imports require the exact header `sku,branch,day,units`, valid existing SKU/branch, nonnegative integer units ≤10,000, and a date within the seeded 180-day history. Limit: 10,000 rows and 2 MB per request. Duplicate rows or an invalid row reject the entire import. Existing dates are upserted; absent days are not converted to zero demand. `runtime/demand_sample.csv` is a small valid import fixture.
+In **Scenario lab**, a reviewer can change a synthetic batch quantity/expiry or import synthetic CSV. The selected mission reruns after a successful edit. Traces, quantities and safe candidates change. Imports require the exact header `sku,branch,day,units`, valid existing SKU/branch, nonnegative integer units ≤10,000, and a date within the seeded 180-day history. Limit: 10,000 rows and 2 MB per request. Duplicate rows or an invalid row reject the entire import. Existing dates are upserted; absent days are not converted to zero demand. `runtime/demand_sample.csv` is a small valid import fixture.
 
 ## Data and reset
 
-The default seed is **20261202**: 2 branches, 200 synthetic SKUs, 800 batches, 72,000 daily demand rows (180 × 200 × 2). Products have fictional labels, not real treatment specifications. Default first-run anchor is the current UTC date; that **simulation date stays fixed** until reset and is shown in the UI. The exported `data/synthetic/` sample uses 2026-12-02, matching the verified evidence.
+The default seed is **20261202**: 2 branches, 200 synthetic SKUs, 800 batches, 72,000 daily demand rows (180 × 200 × 2). Products have fictional labels, not real treatment specifications. Default first-run anchor is the current local date; that **simulation date stays fixed** until reset and is shown in the UI. The exported `data/synthetic/` sample uses 2026-12-02, matching the verified evidence.
 
 Stop the app with Ctrl+C, then:
 
@@ -109,7 +126,7 @@ Safety is recomputed in the inventory service before approval. Complete recent d
 
 ### Changes from Phase 1's proposed implementation stack
 
-The accepted **problem and scope are preserved**. This implementation uses SQLite instead of PostgreSQL, plain browser JavaScript instead of React, and an explicit moving average instead of scikit-learn. These reduce setup dependencies. **PostgreSQL, React, an LLM and production multi-user identity are not implemented.** The source guide permits an engine rather than requiring an LLM. See `docs/ARCHITECTURE.md` and the two-page technical summary for limits.
+The accepted **problem and scope are preserved**. This implementation uses SQLite instead of PostgreSQL, plain browser JavaScript instead of React, and an explicit moving average instead of scikit-learn. These reduce setup dependencies. **PostgreSQL, React and production multi-user identity are not implemented.** The source guide permits an engine rather than requiring an LLM. See `docs/ARCHITECTURE.md` and the two-page technical summary for limits.
 
 ## Test and reproduce evidence
 
@@ -124,7 +141,7 @@ Tests use their own temporary databases and real subprocess/TCP services. They d
 
 If Chromium reports missing shared libraries on a fresh Pop!_OS install, run `./.venv/bin/python -m playwright install --with-deps chromium` (the OS dependency step may request sudo). For backend-only checks after installing development dependencies: `./.venv/bin/python -m pytest -q tests/test_system.py`.
 
-`evidence/release_pytest.xml` (41 tests passed), `benchmark.json`, `recorded_run.json` and `docs/VERIFICATION_REPORT.md` contain measured outputs. `scripts/record_acceptance.py` records actual browser operation with an explicit automated-test label. **It simulates reviewer clicks and is NOT a substitute for the human-operated competition submission video.** Follow `docs/DEMO_SCRIPT.md` to make that final recording.
+`evidence/v2_pytest.xml` (57 tests passed), `benchmark.json`, `recorded_run.json` and `docs/VERIFICATION_REPORT.md` contain measured outputs. Historical recordings, screenshots and recorded_run.json describe v1. See evidence/judge_acceptance.json and evidence/language.json for v2. `scripts/record_acceptance.py` records actual browser operation with an explicit automated-test label. **It simulates reviewer clicks and is NOT a substitute for the human-operated competition submission video.** Follow `docs/DEMO_SCRIPT.md` to make that final recording.
 
 ## Inspect APIs independently
 
@@ -153,7 +170,7 @@ This returns a mission ID. Inspect `/api/missions/<returned-id>`. API JSON and s
 
 ## Submission materials
 
-See `docs/SUBMISSION_CHECKLIST.md`. The package includes source, instructions, the two-page PDF, data declaration, measured test evidence, a real automated UI recording, and a timed human-demo script. **Before submitting:** rehearse the canonical case (the owner demonstrated approval, rejection and inbox delivery on Pop!_OS), review pharmacy assumptions, record the human-operated video, verify committee access to the published repository, and submit before the deadline. Repository publication and competition submission are separate steps.
+See `docs/SUBMISSION_CHECKLIST.md`. The package includes source, instructions, the two-page PDF, data declaration, measured test evidence, a historical v1 automated UI recording, and a timed human-demo script. **Before submitting:** rehearse the canonical case (the owner demonstrated approval, rejection and inbox delivery on Pop!_OS), review pharmacy assumptions, record the human-operated video, verify committee access to the published repository, and submit before the deadline. Repository publication and competition submission are separate steps.
 
 This is a trusted-local, synthetic competition MVP. Do not expose its HTTP ports publicly. It does not provide production authentication, real pharmacy integration, treatment advice, purchasing, dispensing, fulfillment, or proven clinical/economic benefit. See `docs/SAFETY_AND_LIMITATIONS.md`.
 

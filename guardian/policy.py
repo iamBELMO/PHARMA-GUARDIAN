@@ -10,6 +10,18 @@ MIN_SHELF_DAYS = 7
 
 def parse_goal(goal, horizon=None, branch=None, sku=None, objective=None):
     text = goal.lower().strip()
+    if re.search(r"\b(surge|spike|increase in demand|demand increase|supplier failure)\b|%", text):
+        raise ValueError(
+            "Apply changes in Scenario lab. Run a baseline stockout or expiry goal first, then choose the size of the change."
+        )
+    text = re.sub(
+        r"\b(next|one|two|three|four|\d+) weeks?\b",
+        lambda m: str(
+            7 * int({"next": 1, "one": 1, "two": 2, "three": 3, "four": 4}.get(m[1], m[1]))
+        )
+        + " days",
+        text,
+    )
     if any(
         re.search(r"\b" + word + r"\b", text)
         for word in (
@@ -26,6 +38,10 @@ def parse_goal(goal, horizon=None, branch=None, sku=None, objective=None):
         raise ValueError(
             "Only administrative inventory goals are supported; no clinical or dispensing tasks."
         )
+    if re.search(r"(?<!\w)-\d+\s*days?|\d+\.\d+\s*days?", text):
+        raise ValueError("Use a positive whole number of days.")
+    if re.search(r"\bpg[ -]?(?![0-9]{3}\b)[a-z0-9]+\b", text) or re.search(r"\bpg[ ]?\d", text):
+        raise ValueError("Use a SKU such as PG-001.")
     branches = re.findall(r"\bbranch\s+([a-z0-9]+)\b", text)
     if any(b not in ("a", "b") for b in branches):
         raise ValueError("Only Branch A and Branch B exist.")
@@ -38,12 +54,23 @@ def parse_goal(goal, horizon=None, branch=None, sku=None, objective=None):
     selected = sku or (found[0].upper() if found else None)
     if selected and (not re.fullmatch(r"PG-\d{3}", selected) or not 1 <= int(selected[3:]) <= 200):
         raise ValueError("Unknown SKU; valid range PG-001 through PG-200.")
+    if found and not 1 <= int(found[0][3:]) <= 200:
+        raise ValueError("Invalid SKU in goal.")
     h = horizon if horizon is not None else (int(horizons[0]) if horizons else 30)
     if not 1 <= h <= 90:
         raise ValueError("Horizon must be 1 to 90 days.")
     has_expiry = any(w in text for w in ("expiry", "expir", "waste", "short-dated"))
     has_shortage = any(
-        w in text for w in ("stockout", "shortage", "reorder", "protect", "availability")
+        w in text
+        for w in (
+            "stockout",
+            "shortage",
+            "reorder",
+            "protect",
+            "availability",
+            "empty shelves",
+            "run out",
+        )
     )
     has_balance = any(w in text for w in ("balance", "transfer", "surplus"))
     intent = objective or (
@@ -76,7 +103,7 @@ def parse_goal(goal, horizon=None, branch=None, sku=None, objective=None):
         "sku": selected,
         "objective": intent,
         "limit": 3,
-        "engine": "constraint-based goal planner v1",
+        "engine": "constraint-based goal planner v2",
     }
 
 
@@ -84,7 +111,12 @@ def project(batches, rate, horizon, as_of):
     """Daily FEFO with expiry removal. Units are continuous forecast expectations."""
     today = date.fromisoformat(as_of)
     stock = [
-        {"id": b["id"], "q": float(b["qty"] - b["reserved"]), "expiry": b["expiry"]}
+        {
+            "id": b["id"],
+            "q": float(b["qty"] - b["reserved"]),
+            "expiry": b["expiry"],
+            "arrival": b.get("arrival", as_of),
+        }
         for b in batches
     ]
     stock.sort(key=lambda b: (b["expiry"], b["id"]))
@@ -97,6 +129,8 @@ def project(batches, rate, horizon, as_of):
         current = str(today + timedelta(days=day))
         need = rate
         for b in stock:
+            if b["arrival"] > current:
+                continue
             if b["expiry"] <= current:
                 lost += b["q"]
                 b["q"] = 0
@@ -127,6 +161,17 @@ def analyze(sku, snapshot, forecasts, config):
         for b in ("A", "B")
     }
     rates = {b: forecasts.get((sku, b)) for b in ("A", "B")}
+    scenario = snapshot.get("scenario") or {}
+    if scenario.get("sku") == sku and scenario["kind"] == "surge":
+        branch = scenario["branch"]
+        if rates[branch] and rates[branch]["sufficient"]:
+            rate = round(rates[branch]["daily_rate"] * (1 + scenario["percent"] / 100), 6)
+            rates[branch] = dict(
+                rates[branch],
+                baseline_rate=rates[branch]["daily_rate"],
+                daily_rate=rate,
+                forecast_units=round(rate * horizon, 2),
+            )
     risks = {
         b: project(batches[b], rates[b]["daily_rate"], horizon, today)
         for b in ("A", "B")
@@ -168,6 +213,11 @@ def analyze(sku, snapshot, forecasts, config):
             and o["payload"]["kind"] in ("reorder", "transfer")
         )
         deficit = max(0, risk["shortfall_units"] - inbound)
+        supplier = not (
+            scenario.get("kind") == "supplier"
+            and scenario["sku"] == sku
+            and scenario["branch"] == target
+        )
         candidates = []
         alloc = []
         transfer = 0
@@ -225,10 +275,12 @@ def analyze(sku, snapshot, forecasts, config):
         candidates.append(
             {
                 "kind": "reorder",
-                "feasible": deficit > 0,
-                "max_qty": deficit,
+                "feasible": deficit > 0 and supplier,
+                "max_qty": deficit if supplier else 0,
                 "lead_days": medicine["lead_days"],
-                "reason": "Simulated supplier; administrative order only. May not arrive before an imminent shortage.",
+                "reason": "Supplier unavailable in stress scenario."
+                if not supplier
+                else "Simulated supplier; administrative order only. May not arrive before an imminent shortage.",
             }
         )
         evidence = {
@@ -246,6 +298,22 @@ def analyze(sku, snapshot, forecasts, config):
             "donor_batches": batches[other],
         }
         if deficit and config["objective"] != "expiry":
+            if not transfer and not supplier:
+                proposals.append(
+                    dict(
+                        kind="alert",
+                        sku=sku,
+                        source=None,
+                        destination=target,
+                        qty=0,
+                        allocations=[],
+                        priority=108,
+                        reason=f"Supplier unavailable. {deficit} units uncovered. {reason}. Escalate for human review.",
+                        evidence=evidence,
+                        alternatives=candidates,
+                    )
+                )
+                continue
             kind = "transfer" if transfer else "reorder"
             proposals.append(
                 {

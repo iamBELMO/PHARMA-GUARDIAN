@@ -18,7 +18,7 @@ from conftest import Stack  # noqa: E402
 
 def main():
     report = {
-        "release": "1.0.1",
+        "release": "2.0.0",
         "platform": platform.platform(),
         "simulation_date": "2026-12-02",
         "review_mode": "Automated acceptance; not a human decision recording",
@@ -89,6 +89,7 @@ def main():
             report["orders"] = orders
             report["messages"] = messages
             report["audit"] = stack.client.get("/api/audit").json()
+            assert {"human_approved", "human_rejected", "order_committed"} <= {x["kind"] for x in report["audit"]}
             report["result"] = "PASS"
             destination = ROOT / "evidence/judge_acceptance.json"
             destination.write_text(json.dumps(report, indent=2))

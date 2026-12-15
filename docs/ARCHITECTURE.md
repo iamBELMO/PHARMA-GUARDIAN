@@ -48,3 +48,10 @@ Implementation references consulted December 2, 2026:
 - SQLite WAL: https://www.sqlite.org/wal.html
 
 Original implementation assembled with AI coding assistance for BELMO. The team must understand, validate and accurately disclose its contribution under organizer rules. No copied ready-made pharmacy project is claimed as original work.
+
+## Version 2 interfaces
+
+- POST /api/interpret invokes an optional local structured-output model. It can only suggest filters. The browser displays the suggestion and waits for the user to run the investigation.
+- PUT /api/scenario forwards the reviewer credential to Inventory. Inventory takes the evidence lock, stores one overlay in metadata, increments the revision and appends an audit event. A discrepancy excludes unreserved stock, near-expiry caps shelf life and an outage returns HTTP 503 for snapshots. Supplier and demand stresses affect planning and approval recomputation equally.
+- POST /api/missions/{id}/replan loads the earlier scope and starts a new investigation. The trace includes the earlier ID and proposed actions. Browser edits trigger this call for the selected mission. There is no background monitoring of external edits.
+- guardian/impact.py computes the result of a hypothetical single receipt independently from the approval transaction. The unit price is illustrative. Projected losses include already expired units. The counterfactual has no write access.

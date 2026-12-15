@@ -1,0 +1,44 @@
+[
+  {
+    "goal": "Prevent stockouts in Branch B PG-001 over 30 days.",
+    "source": "Ollama · qwen2.5:1.5b",
+    "config": {
+      "horizon": 30,
+      "branches": [
+        "B"
+      ],
+      "sku": "PG-001",
+      "objective": "stockout",
+      "limit": 3,
+      "engine": "constraint-based goal planner v2"
+    }
+  },
+  {
+    "goal": "Help me avoid empty shelves at Branch B for PG-002 over the next two weeks.",
+    "source": "Ollama · qwen2.5:1.5b · explicit goal overrides model intent",
+    "config": {
+      "horizon": 14,
+      "branches": [
+        "B"
+      ],
+      "sku": "PG-002",
+      "objective": "stockout",
+      "limit": 3,
+      "engine": "constraint-based goal planner v2"
+    }
+  },
+  {
+    "goal": "Reduce expiry waste in Branch A for PG-003 over 14 days.",
+    "source": "Ollama · qwen2.5:1.5b · explicit goal overrides model intent",
+    "config": {
+      "horizon": 14,
+      "branches": [
+        "A"
+      ],
+      "sku": "PG-003",
+      "objective": "expiry",
+      "limit": 3,
+      "engine": "constraint-based goal planner v2"
+    }
+  }
+]

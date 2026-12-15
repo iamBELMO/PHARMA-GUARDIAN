@@ -11,7 +11,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from .common import ROOT, db, rows, uid, now, canonical, INVENTORY, DEMAND, NOTIFY
 from .policy import parse_goal
-from .agent import Controller
+from .agent import Controller, trace
+from .scenarios import Scenario
+from .language import interpret
 
 TASKS = set()
 
@@ -29,7 +31,7 @@ async def lifespan(app):
         await asyncio.gather(*TASKS, return_exceptions=True)
 
 
-app = FastAPI(title="PHARMA GUARDIAN Mission API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="PHARMA GUARDIAN Mission API", version="2.0.0", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -86,6 +88,7 @@ async def health():
 class Mission(BaseModel):
     model_config = ConfigDict(extra="forbid")
     goal: str = Field(min_length=5, max_length=1000)
+    unit_cost: float = Field(1.0, ge=0, le=10000, allow_inf_nan=False)
     horizon: int | None = Field(None, ge=1, le=90)
     branch: Literal["A", "B"] | None = None
     sku: str | None = Field(None, max_length=20)
@@ -98,6 +101,7 @@ async def mission(body: Mission):
         raise HTTPException(429, "Four active missions; wait for completion.")
     try:
         config = parse_goal(body.goal, body.horizon, body.branch, body.sku, body.objective)
+        config["unit_cost"] = body.unit_cost
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     ident = uid("mission")
@@ -225,3 +229,46 @@ def index():
 
 
 app.mount("/static", StaticFiles(directory=ROOT / "frontend"), name="static")
+
+
+@app.post("/api/interpret")
+async def interpret_goal(body: Mission):
+    try:
+        return await interpret(body.goal)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.put("/api/scenario")
+async def scenario(body: Scenario, authorization: str | None = Header(None)):
+    return await upstream("PUT", INVENTORY + "/scenario", authorization, json=body.model_dump())
+
+
+@app.post("/api/missions/{ident}/replan", status_code=202)
+async def replan(ident: str):
+    previous = await get_mission(ident)
+    if previous["status"] in ("queued", "investigating"):
+        raise HTTPException(409, "Wait for this investigation to finish.")
+    c = previous["config"]
+    body = Mission(
+        goal=previous["goal"],
+        horizon=c["horizon"],
+        sku=c["sku"],
+        branch=c["branches"][0] if len(c["branches"]) == 1 else None,
+        objective=c["objective"],
+        unit_cost=c.get("unit_cost", 1),
+    )
+    new = await mission(body)
+    trace(
+        new["id"],
+        "replan",
+        {
+            "reason": "Rechecking live evidence for the same goal.",
+            "previous": ident,
+            "prior_actions": [
+                f"{p['payload']['kind']} {p['payload']['sku']} × {p['payload']['qty']}"
+                for p in previous["proposals"]
+            ],
+        },
+    )
+    return new
